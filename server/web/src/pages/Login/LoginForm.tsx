@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { HiMail, HiLockClosed, HiEye, HiEyeOff } from 'react-icons/hi';
+import logo from '../../assets/logo.svg';
 
 interface LoginFormProps {
   onSuccess: () => void;
@@ -61,9 +62,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
       {/* Login Form */}
       <div className="relative z-10 w-full max-w-md mx-4">
         <div className="text-center mb-8">
-          <h1 className="font-display text-2xl font-bold text-text-primary mb-2">
-            BlockExam Chain
-          </h1>
+          <div className="flex justify-center mb-4">
+            <img src={logo} alt="BlockExam Chain" className="h-16 w-auto" />
+          </div>
           <p className="text-text-secondary text-sm">
             Secure Institutional Access Portal
           </p>

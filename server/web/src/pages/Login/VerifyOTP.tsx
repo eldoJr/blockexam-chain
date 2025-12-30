@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { HiShieldCheck, HiClock } from 'react-icons/hi';
+import logo from '../../assets/logo.svg';
 
 interface VerifyOTPProps {
   onVerified: () => void;
@@ -90,8 +91,8 @@ export const VerifyOTP: React.FC<VerifyOTPProps> = ({ onVerified }) => {
 
       <div className="relative z-10 w-full max-w-md mx-4">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-bg-secondary border border-gray-700 mb-4">
-            <HiShieldCheck className="w-8 h-8 text-text-accent" />
+          <div className="flex justify-center mb-4">
+            <img src={logo} alt="BlockExam Chain" className="h-16 w-auto" />
           </div>
           <h1 className="font-display text-2xl font-bold text-text-primary mb-2">
             Verify Access Code
