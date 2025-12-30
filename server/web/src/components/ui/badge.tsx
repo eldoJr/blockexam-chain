@@ -7,7 +7,7 @@ interface BadgeProps {
   className?: string;
 }
 
-export const badge: React.FC<BadgeProps> = ({
+export const Badge: React.FC<BadgeProps> = ({
   children,
   variant = 'primary',
   size = 'md',

@@ -18,7 +18,7 @@ export const Card: React.FC<CardProps> = ({
   };
 
   return (
-    <div className={`bg-bg-secondary border border-gray-700 shadow-xl ${paddingClasses[padding]} ${className}`}>
+    <div className={`bg-bg-secondary border border-bg-light/10 ${paddingClasses[padding]} ${className}`}>
       {children}
     </div>
   );

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { HiShieldCheck, HiClock } from 'react-icons/hi';
+import { HiClock } from 'react-icons/hi';
 import logo from '../../assets/logo.svg';
 
 interface VerifyOTPProps {
