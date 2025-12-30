@@ -154,7 +154,7 @@ export const VerifyOTP: React.FC<VerifyOTPProps> = ({ onVerified }) => {
         </div>
 
         <div className="mt-6 text-center text-xs text-text-muted">
-          <p>© 2024 BlockExam Chain. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} TechMoz. All rights reserved.</p>
           <p className="mt-1">Secured by blockchain technology</p>
         </div>
       </div>
