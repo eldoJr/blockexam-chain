@@ -16,12 +16,6 @@ export const Sidebar: React.FC = () => {
     { name: 'System Health', icon: '', path: '/system-health' }
   ];
 
-  const helpSections = [
-    { name: 'Security Docs', icon: '' },
-    { name: 'Incident Protocols', icon: '' },
-    { name: 'Zero-Trust Policy', icon: '' }
-  ];
-
   const isActive = (path: string) => location.pathname === path;
 
   return (
@@ -67,7 +61,10 @@ export const Sidebar: React.FC = () => {
             Guides
           </button>
           <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
-            Team Help
+            Team
+          </button>
+          <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
+            Support
           </button>
           <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
             FAQ
