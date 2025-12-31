@@ -81,12 +81,16 @@ export const Dashboard: React.FC = () => {
   }, []);
   return (
     <div className="min-h-screen bg-bg-primary-dark flex">
-      <Sidebar />
+      <div className="fixed left-0 top-0 h-full z-10">
+        <Sidebar />
+      </div>
       
-      <div className="flex-1 flex flex-col">
-        <Header />
+      <div className="flex-1 flex flex-col ml-56">
+        <div className="fixed top-0 left-56 right-0 z-10">
+          <Header />
+        </div>
         
-        <main className="flex-1 p-8 overflow-auto">
+        <main className="flex-1 p-8 overflow-auto mt-12">
           <DashboardHeader />
           
           {/* Dashboard Content */}

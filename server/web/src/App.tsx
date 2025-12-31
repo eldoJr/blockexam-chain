@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard/Dashboard';
-import { ExamCreation } from './pages/ExamCreation';
-import { CustodyTracking } from './pages/CustodyTracking';
-import { AlertsCenter } from './pages/AlertsCenter';
-import { AuditPanel } from './pages/AuditPanel';
-import { SystemHealth } from './pages/SystemHealth';
+import { AIGenerator } from './pages/AIGenerator/AIGenerator';
+import { SmartContracts } from './pages/SmartContracts/SmartContracts';
+import { CustodyTracking } from './pages/Custody/CustodyTracking';
+import { AuditPanel } from './pages/Audit/AuditPanel';
+import { SecurityAlerts } from './pages/Alerts/SecurityAlerts';
+import { SystemHealth } from './pages/Health/SystemHealth';
 
 function App() {
   return (
@@ -14,12 +15,12 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/home" element={<Dashboard />} />
-        <Route path="/exam-creation" element={<ExamCreation />} />
-        <Route path="/custody-tracking" element={<CustodyTracking />} />
-        <Route path="/alerts-center" element={<AlertsCenter />} />
-        <Route path="/audit-panel" element={<AuditPanel />} />
-        <Route path="/system-health" element={<SystemHealth />} />
+        <Route path="/ai-generator" element={<AIGenerator />} />
+        <Route path="/contracts" element={<SmartContracts />} />
+        <Route path="/custody" element={<CustodyTracking />} />
+        <Route path="/audit" element={<AuditPanel />} />
+        <Route path="/alerts" element={<SecurityAlerts />} />
+        <Route path="/health" element={<SystemHealth />} />
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </Router>

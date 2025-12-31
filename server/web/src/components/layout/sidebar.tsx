@@ -7,13 +7,13 @@ export const Sidebar: React.FC = () => {
   const location = useLocation();
 
   const mainSections = [
-    { name: 'Home', icon: '', path: '/home' },
     { name: 'Dashboard', icon: '', path: '/dashboard' },
-    { name: 'Exam Creation', icon: '', path: '/exam-creation' },
-    { name: 'Custody Tracking', icon: '', path: '/custody-tracking' },
-    { name: 'Alerts Center', icon: '', path: '/alerts-center' },
-    { name: 'Audit Panel', icon: '', path: '/audit-panel' },
-    { name: 'System Health', icon: '', path: '/system-health' }
+    { name: 'AI Generator', icon: '', path: '/ai-generator' },
+    { name: 'Smart Contracts', icon: '', path: '/contracts' },
+    { name: 'Custody Tracking', icon: '', path: '/custody' },
+    { name: 'Audit Panel', icon: '', path: '/audit' },
+    { name: 'Security Alerts', icon: '', path: '/alerts' },
+    { name: 'System Health', icon: '', path: '/health' }
   ];
 
   const isActive = (path: string) => location.pathname === path;
