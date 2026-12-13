@@ -6,10 +6,10 @@ interface CardProps {
   padding?: 'none' | 'sm' | 'md' | 'lg';
 }
 
-const paddings = { none: '', sm: 'p-4', md: 'p-5', lg: 'p-6' };
+const paddings = { none: '', sm: 'p-s3', md: 'p-s4', lg: 'p-s5' };
 
 export const Card: React.FC<CardProps> = ({ children, className = '', padding = 'md' }) => (
-  <div className={`bg-surface border border-line rounded-xl shadow-card ${paddings[padding]} ${className}`}>{children}</div>
+  <div className={`bg-surface border border-line ${paddings[padding]} ${className}`}>{children}</div>
 );
 
 export default Card;

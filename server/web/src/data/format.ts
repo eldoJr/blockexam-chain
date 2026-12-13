@@ -10,7 +10,7 @@ export const shortHash = (h: string, head = 6, tail = 4) => (h.length > head + t
 
 export const paperStatus: Record<PaperStatus, { label: string; tone: Tone }> = {
   draft: { label: 'Draft', tone: 'neutral' },
-  locked: { label: 'Sealed', tone: 'accent' },
+  locked: { label: 'Sealed', tone: 'strong' },
   unlocked: { label: 'Released', tone: 'positive' },
   completed: { label: 'Archived', tone: 'neutral' },
 };
@@ -18,7 +18,7 @@ export const paperStatus: Record<PaperStatus, { label: string; tone: Tone }> = {
 export const severity: Record<Severity, { label: string; tone: Tone }> = {
   critical: { label: 'Critical', tone: 'negative' },
   high: { label: 'High', tone: 'caution' },
-  medium: { label: 'Medium', tone: 'accent' },
+  medium: { label: 'Medium', tone: 'neutral' },
   low: { label: 'Low', tone: 'neutral' },
 };
 

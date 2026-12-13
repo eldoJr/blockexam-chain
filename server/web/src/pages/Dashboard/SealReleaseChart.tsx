@@ -10,8 +10,6 @@ export interface DayPoint {
 const W = 720;
 const H = 300;
 const PAD = { top: 16, bottom: 28, left: 28, right: 4 };
-const ACCENT = '#2848c8';
-const NEUTRAL = '#a1a1aa';
 
 const dayLabel = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
@@ -50,16 +48,16 @@ export const SealReleaseChart: React.FC<{ data: DayPoint[] }> = ({ data }) => {
 
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-4 mb-3">
-        <div className="flex items-baseline gap-5 text-sm" aria-live="polite">
+      <div className="flex items-baseline justify-between gap-4 mb-4">
+        <div className="flex items-baseline gap-6 text-sm" aria-live="polite">
           <span className="text-ink-2 w-14">{dayLabel(f.date)}</span>
           <span className="flex items-center gap-2 text-ink">
-            <span aria-hidden className="w-2 h-2 rounded-sm" style={{ background: ACCENT }} />
-            <span className="tabular-nums font-medium">{f.sealed}</span> sealed
+            <span aria-hidden className="w-2 h-2 bg-accent" />
+            <span className="tabular-nums font-semibold">{f.sealed}</span> sealed
           </span>
           <span className="flex items-center gap-2 text-ink-2">
-            <span aria-hidden className="w-2 h-2 rounded-sm" style={{ background: NEUTRAL }} />
-            <span className="tabular-nums font-medium text-ink">{f.released}</span> released
+            <span aria-hidden className="w-2 h-2 bg-chart" />
+            <span className="tabular-nums font-semibold text-ink">{f.released}</span> released
           </span>
         </div>
         <span className="text-xs text-ink-3">Hover a day for its counts</span>
@@ -71,8 +69,8 @@ export const SealReleaseChart: React.FC<{ data: DayPoint[] }> = ({ data }) => {
           const gy = axisY - y(v);
           return (
             <g key={v}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} stroke="#18181b" strokeOpacity="0.06" />
-              <text x={PAD.left - 8} y={gy + 3} textAnchor="end" className="font-mono" fontSize="10" fill="#71717a">
+              <line x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} className="stroke-line" />
+              <text x={PAD.left - 8} y={gy + 3} textAnchor="end" className="font-mono fill-ink-3" fontSize="10">
                 {Math.abs(v)}
               </text>
             </g>
@@ -84,15 +82,14 @@ export const SealReleaseChart: React.FC<{ data: DayPoint[] }> = ({ data }) => {
           const active = i === focus;
           return (
             <g key={d.date} onMouseEnter={() => setHover(i)}>
-              <rect x={PAD.left + slot * i} y={PAD.top} width={slot} height={half * 2} fill={hover === i ? '#18181b' : 'transparent'} fillOpacity={hover === i ? 0.03 : 0} />
+              <rect x={PAD.left + slot * i} y={PAD.top} width={slot} height={half * 2} className={hover === i ? 'fill-ink/[0.04]' : 'fill-transparent'} />
               <rect
                 data-bar="up"
                 x={cx - barW / 2}
                 y={axisY - y(d.sealed)}
                 width={barW}
                 height={Math.max(y(d.sealed), 0)}
-                rx="3"
-                fill={ACCENT}
+                className="fill-accent"
                 fillOpacity={active ? 1 : 0.78}
               />
               <rect
@@ -101,12 +98,11 @@ export const SealReleaseChart: React.FC<{ data: DayPoint[] }> = ({ data }) => {
                 y={axisY + 1}
                 width={barW}
                 height={Math.max(y(d.released), 0)}
-                rx="3"
-                fill={NEUTRAL}
+                className="fill-chart"
                 fillOpacity={active ? 1 : 0.7}
               />
               {(i % 2 === 1 || i === data.length - 1) && (
-                <text x={cx} y={H - 8} textAnchor="middle" className="font-mono" fontSize="10" fill={active ? '#18181b' : '#71717a'}>
+                <text x={cx} y={H - 8} textAnchor="middle" className={`font-mono ${active ? 'fill-ink' : 'fill-ink-3'}`} fontSize="10">
                   {dayLabel(d.date)}
                 </text>
               )}
@@ -114,7 +110,7 @@ export const SealReleaseChart: React.FC<{ data: DayPoint[] }> = ({ data }) => {
           );
         })}
 
-        <line x1={PAD.left} x2={W - PAD.right} y1={axisY + 0.5} y2={axisY + 0.5} stroke="#18181b" strokeOpacity="0.18" />
+        <line x1={PAD.left} x2={W - PAD.right} y1={axisY + 0.5} y2={axisY + 0.5} className="stroke-ink/40" />
       </svg>
     </div>
   );

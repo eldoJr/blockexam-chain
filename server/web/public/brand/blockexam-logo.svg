@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 40" width="216" height="40" role="img" aria-label="BlockExam by TechMoz">
+  <!-- Horizontal lockup. The wordmark is live text: outline it in a vector tool before
+       sending to print or third parties, so it does not depend on installed fonts. -->
+  <defs>
+    <mask id="lk-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+      <rect width="40" height="40" fill="#fff"/>
+      <rect x="0" y="18.75" width="40" height="10" fill="#000"/>
+      <rect x="22.19" y="0" width="17.81" height="14.06" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M8.75 3.75H24.06L32.5 12.19V36.25H8.75Z" fill="#333333" mask="url(#lk-cut)"/>
+  <path d="M24.06 4.38V12.19H31.88Z" fill="#333333" fill-opacity="0.45"/>
+  <g fill="#db0011">
+    <rect x="3.75" y="20.63" width="10" height="6.25"/>
+    <rect x="15.63" y="20.63" width="8.75" height="6.25"/>
+    <rect x="26.25" y="20.63" width="10" height="6.25"/>
+  </g>
+  <text x="50" y="23" font-family="'Univers Next', Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#333333">BlockExam</text>
+  <text x="50.5" y="35" font-family="'Univers Next', Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#6e6e6e">by TechMoz</text>
+</svg>

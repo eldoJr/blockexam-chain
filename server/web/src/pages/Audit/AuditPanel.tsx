@@ -86,7 +86,7 @@ export const AuditPanel: React.FC = () => {
         </div>
 
         <Panel className={selected ? 'col-span-12 xl:col-span-8' : 'col-span-12'} bodyClassName="p-0">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
             <Tabs
               label="Filter by category"
               value={filter}
@@ -116,7 +116,7 @@ export const AuditPanel: React.FC = () => {
 
           <DataTable caption="Audit log entries" columns={columns} rows={shown} rowKey={(e) => e.id} selectedKey={selectedId} onRowClick={(e) => { setSelectedId(e.id); setVerify('idle'); }} empty="No entries match these filters" />
 
-          <div className="flex items-center justify-between h-12 px-5 text-xs text-ink-3">
+          <div className="flex items-center justify-between h-12 px-6 text-xs text-ink-3">
             <span className="tabular-nums">
               {shown.length} of {filtered.length} entries
             </span>
@@ -139,18 +139,18 @@ export const AuditPanel: React.FC = () => {
               </button>
             }
           >
-            <h3 className="text-lg font-medium text-ink">{selected.action}</h3>
-            <dl className="mt-3 text-sm divide-y divide-line">
-              <div className="flex justify-between gap-4 py-2.5"><dt className="text-ink-2">Actor</dt><dd className="font-mono text-xs text-ink">{selected.actor}</dd></div>
-              <div className="flex justify-between gap-4 py-2.5"><dt className="text-ink-2">Target</dt><dd className="text-ink">{selected.target}</dd></div>
-              <div className="flex justify-between gap-4 py-2.5"><dt className="text-ink-2">Result</dt><dd><Badge tone={selected.ok ? 'positive' : 'negative'}>{selected.ok ? 'Recorded' : 'Denied'}</Badge></dd></div>
-              <div className="py-2.5"><dt className="text-ink-2 mb-1">Entry hash</dt><dd className="font-mono text-xs text-ink-3 break-all">{selected.hash}</dd></div>
+            <h3 className="text-lg font-semibold text-ink">{selected.action}</h3>
+            <dl className="mt-4 text-sm divide-y divide-line">
+              <div className="flex justify-between gap-4 py-2"><dt className="text-ink-2">Actor</dt><dd className="font-mono text-xs text-ink">{selected.actor}</dd></div>
+              <div className="flex justify-between gap-4 py-2"><dt className="text-ink-2">Target</dt><dd className="text-ink">{selected.target}</dd></div>
+              <div className="flex justify-between gap-4 py-2"><dt className="text-ink-2">Result</dt><dd><Badge tone={selected.ok ? 'positive' : 'negative'}>{selected.ok ? 'Recorded' : 'Denied'}</Badge></dd></div>
+              <div className="py-2"><dt className="text-ink-2 mb-1">Entry hash</dt><dd className="font-mono text-xs text-ink-3 break-all">{selected.hash}</dd></div>
             </dl>
-            <div className="mt-3 pt-4 border-t border-line">
-              <div className="min-h-5 text-xs mb-3" aria-live="polite">
+            <div className="mt-4 pt-4 border-t border-line">
+              <div className="min-h-5 text-xs mb-4" aria-live="polite">
                 {verify === 'checking' && <span className="text-ink-3">Comparing with block {selected.block.toLocaleString('en-US')}</span>}
                 {verify === 'ok' && (
-                  <span className="inline-flex items-center gap-1.5 text-positive">
+                  <span className="inline-flex items-center gap-2 text-positive">
                     <ShieldCheck size={13} strokeWidth={1.75} /> {shortHash(selected.hash)} matches the on-chain record
                   </span>
                 )}

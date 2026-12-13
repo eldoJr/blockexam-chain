@@ -15,3 +15,4 @@ export { DataTable } from './DataTable';
 export type { Column } from './DataTable';
 export { Seal } from './Seal';
 export { CountUp } from './CountUp';
+export { BrandMark, Logo } from './BrandMark';

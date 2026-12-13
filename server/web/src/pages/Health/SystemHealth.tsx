@@ -82,7 +82,7 @@ export const SystemHealth: React.FC = () => {
   const areaPath = `${linePath} L${x(series.length - 1)},${H - PAD.bottom} L${x(0)},${H - PAD.bottom} Z`;
 
   const columns: Column<NetworkNode>[] = [
-    { key: 'name', header: 'Validator', render: (n) => <span className="font-mono text-xs font-medium text-ink">{n.name}</span> },
+    { key: 'name', header: 'Validator', render: (n) => <span className="font-mono text-xs font-semibold text-ink">{n.name}</span> },
     { key: 'region', header: 'Region', render: (n) => <span className="font-mono text-xs">{n.region}</span> },
     { key: 'lat', header: 'Latency', align: 'right', render: (n) => <span className={n.latency > SLA ? 'text-caution' : ''}>{n.latency} ms</span> },
     { key: 'peers', header: 'Peers', align: 'right', render: (n) => n.peers },
@@ -107,33 +107,27 @@ export const SystemHealth: React.FC = () => {
           className="col-span-12 xl:col-span-8"
           action={
             <span className="text-sm text-ink">
-              <span className="font-mono tabular-nums text-xl">{last}</span> <span className="text-ink-3">ms now</span>
+              <span className="font-mono tabular-nums text-xl text-ink">{last}</span> <span className="text-ink-3">ms now</span>
             </span>
           }
         >
           <div ref={chartRef}>
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`Network latency, last ${series.length} samples, currently ${last} milliseconds`}>
-              <defs>
-                <linearGradient id="lat-fill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#2848c8" stopOpacity="0.10" />
-                  <stop offset="100%" stopColor="#2848c8" stopOpacity="0" />
-                </linearGradient>
-              </defs>
               {[0, max / 2, max].map((v) => (
                 <g key={v}>
-                  <line x1={PAD.left} x2={W} y1={y(v)} y2={y(v)} stroke="#18181b" strokeOpacity="0.06" />
-                  <text x={PAD.left - 8} y={y(v) + 3} textAnchor="end" className="font-mono" fontSize="10" fill="#71717a">
+                  <line x1={PAD.left} x2={W} y1={y(v)} y2={y(v)} className="stroke-line" />
+                  <text x={PAD.left - 8} y={y(v) + 3} textAnchor="end" className="font-mono fill-ink-3" fontSize="10">
                     {Math.round(v)}
                   </text>
                 </g>
               ))}
-              <line x1={PAD.left} x2={W} y1={y(SLA)} y2={y(SLA)} stroke="#a15c07" strokeOpacity="0.5" strokeDasharray="3 4" />
-              <text x={W - 4} y={y(SLA) - 6} textAnchor="end" fontSize="10" fill="#a15c07">
+              <line x1={PAD.left} x2={W} y1={y(SLA)} y2={y(SLA)} className="stroke-caution/60" strokeDasharray="3 4" />
+              <text x={W - 4} y={y(SLA) - 6} textAnchor="end" fontSize="10" className="fill-caution">
                 Target {SLA} ms
               </text>
-              <path d={areaPath} fill="url(#lat-fill)" />
-              <path ref={lineRef} d={linePath} fill="none" stroke="#2848c8" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx={x(series.length - 1)} cy={y(last)} r="3.5" fill="#fff" stroke="#2848c8" strokeWidth="1.75" />
+              <path d={areaPath} className="fill-ink/[0.04]" />
+              <path ref={lineRef} d={linePath} fill="none" className="stroke-ink" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
+              <circle cx={x(series.length - 1)} cy={y(last)} r="3.5" className="fill-surface stroke-ink" strokeWidth="1.75" />
             </svg>
           </div>
         </Panel>
@@ -167,7 +161,7 @@ export const SystemHealth: React.FC = () => {
         <Panel title="Services" className="col-span-12 xl:col-span-4">
           <ul className="divide-y divide-line">
             {services.map((s) => (
-              <li key={s.name} className="flex items-center justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
+              <li key={s.name} className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0">
                 <div className="min-w-0">
                   <div className="text-sm text-ink">{s.name}</div>
                   <div className="text-xs text-ink-3">{s.note}</div>

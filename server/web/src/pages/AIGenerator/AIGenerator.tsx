@@ -76,7 +76,7 @@ export const AIGenerator: React.FC = () => {
   };
 
   const columns: Column<Paper>[] = [
-    { key: 'code', header: 'Paper', render: (p) => <span className="font-medium text-ink">{p.code}</span> },
+    { key: 'code', header: 'Paper', render: (p) => <span className="font-semibold text-ink">{p.code}</span> },
     { key: 'subject', header: 'Subject', render: (p) => p.subject },
     { key: 'q', header: 'Questions', align: 'right', render: (p) => p.questions },
     { key: 'd', header: 'Difficulty', render: (p) => p.difficulty },
@@ -143,15 +143,15 @@ export const AIGenerator: React.FC = () => {
                 const done = stage > i;
                 const active = stage === i;
                 return (
-                  <li key={s.label} className="relative flex gap-3 pb-4 last:pb-0">
+                  <li key={s.label} className="relative flex gap-4 pb-4 last:pb-0">
                     {i < STAGES.length - 1 && <span aria-hidden className={`absolute left-[9px] top-6 bottom-0 w-px ${done ? 'bg-ink/40' : 'bg-line-strong'}`} />}
                     <span
                       aria-hidden
                       className={`relative z-[1] mt-0.5 w-[19px] h-[19px] shrink-0 rounded-full inline-flex items-center justify-center border transition-colors duration-200 ${
-                        done ? 'bg-ink border-ink text-white' : active ? 'bg-surface border-accent' : 'bg-surface border-line-strong'
+                        done ? 'bg-ink border-ink text-on-ink' : active ? 'bg-surface border-ink' : 'bg-surface border-line-strong'
                       }`}
                     >
-                      {done ? <Check size={11} strokeWidth={2.5} /> : active ? <span className="w-3 h-3 rounded-full border-[1.5px] border-accent border-t-transparent motion-safe:animate-spin" /> : null}
+                      {done ? <Check size={11} strokeWidth={2.5} /> : active ? <span className="w-3 h-3 rounded-full border-[1.5px] border-ink border-t-transparent motion-safe:animate-spin" /> : null}
                     </span>
                     <div>
                       <div className={`text-sm ${done || active ? 'text-ink' : 'text-ink-2'}`}>
@@ -182,7 +182,7 @@ export const AIGenerator: React.FC = () => {
                       <code className="font-mono text-xs text-ink-3 truncate" title={result.hash}>
                         {result.hash.slice(0, 22)}…
                       </code>
-                      <button type="button" onClick={copyHash} className="shrink-0 inline-flex items-center gap-1 text-xs text-accent hover:text-accent-hover transition-colors">
+                      <button type="button" onClick={copyHash} className="shrink-0 inline-flex items-center gap-1 text-xs link">
                         {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? 'Copied' : 'Copy hash'}
                       </button>
                     </div>

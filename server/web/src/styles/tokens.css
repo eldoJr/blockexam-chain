@@ -1,0 +1,92 @@
+/*
+ * Design tokens.
+ *
+ * Layer 1, primitives: in the spirit of the HSBC Design System, restated from the
+ * unofficial community reference at designsystems.one (confidence: low, values are
+ * indicative, not canonical; official source https://create.hsbc/). Not affiliated
+ * with or endorsed by HSBC.
+ *
+ * Layer 2, semantic tokens: what components use. Light values map to the
+ * primitives; values marked "derived" are not in the reference and were chosen
+ * here (dark scheme, caution, extra text steps) to meet WCAG contrast.
+ *
+ * light-dark() lets any subtree that sets `color-scheme` (the sidebar) resolve
+ * its own palette.
+ */
+
+:root {
+  /* ---- Layer 1: primitives -------------------------------------------- */
+  --hsbc-red: #db0011;
+  --hsbc-text: #333333;
+  --hsbc-text-secondary: #767676;
+  --hsbc-white: #ffffff;
+  --hsbc-grey-light: #f4f4f4;
+  --hsbc-border: #d7d8d6;
+  --hsbc-success: #008580;
+  --hsbc-error: #a8000b;
+
+  --font-body: 'Univers Next', 'Inter', Arial, Helvetica, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace; /* derived: hashes, blocks, figures */
+
+  --text-h1: 38px;
+  --text-h1-lh: 46px;
+  --text-h2: 28px;
+  --text-h2-lh: 36px;
+  --text-body: 16px;
+  --text-body-lh: 24px;
+  --text-small: 14px;
+  --text-small-lh: 20px;
+  --text-meta: 12px; /* derived: table headers, captions */
+  --text-meta-lh: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+
+  --radius-default: 0;
+
+  /* ---- Layer 2: semantic ---------------------------------------------- */
+  --canvas: light-dark(var(--hsbc-grey-light), #121212);
+  --surface: light-dark(var(--hsbc-white), #1b1b1b);
+  --raised: light-dark(#ebebeb, #262626); /* derived */
+  --sidebar: light-dark(#252525, #171717); /* derived: charcoal chrome */
+
+  --ink: light-dark(var(--hsbc-text), #f2f2f2);
+  --ink-2: light-dark(#575757, #bdbdbd); /* derived: 6.6:1 on grey-light */
+  --ink-3: light-dark(#6e6e6e, #949494); /* derived from --hsbc-text-secondary, darkened to pass 4.5:1 on grey-light */
+  --on-ink: light-dark(var(--hsbc-white), #121212);
+  --line: light-dark(var(--hsbc-border), #333333);
+  --line-strong: light-dark(#b9bab8, #4a4a4a); /* derived: 3:1 control boundaries */
+
+  --accent: light-dark(var(--hsbc-red), #e5222f); /* dark: derived, 4.6:1 with white */
+  --accent-hover: light-dark(#b8000e, #f03a46);
+  --accent-soft: light-dark(#fbe5e7, #3a1416);
+  --on-accent: var(--hsbc-white);
+
+  --positive: light-dark(var(--hsbc-success), #3cc0ba);
+  --positive-soft: light-dark(#e0f1f0, #0f2a29);
+  --negative: light-dark(var(--hsbc-error), #ff7a7a);
+  --negative-soft: light-dark(#f8e3e4, #331414);
+  --caution: light-dark(#9a5800, #f0b056); /* derived */
+  --caution-soft: light-dark(#fbefdf, #2e2210);
+  --chart-neutral: light-dark(#b3b3b3, #5c5c5c);
+
+  --focus: light-dark(var(--hsbc-text), #ffffff);
+  --shadow-color: light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4));
+  --shadow-strong: light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
+  --highlight: transparent;
+
+  /* Follow the system by default; the <meta> override from Preferences wins. */
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: color-mix(in oklab, var(--ink) 30%, transparent) transparent;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}

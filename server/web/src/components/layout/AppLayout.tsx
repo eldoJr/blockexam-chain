@@ -12,7 +12,7 @@ interface AppLayoutProps {
   children: React.ReactNode;
 }
 
-/** Shell for signed-in pages: fixed sidebar, sticky header, one entrance per page. */
+/** Shell for signed-in pages: fixed charcoal sidebar, sticky header, one entrance per page. */
 export const AppLayout: React.FC<AppLayoutProps> = ({ title, description, actions, children }) => {
   const mainRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
@@ -29,13 +29,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ title, description, action
           <Header />
         </div>
 
-        <main ref={mainRef} className="flex-1 w-full max-w-[1520px] px-8 pt-8 pb-12">
-          <div data-reveal className="mb-6 flex items-end justify-between gap-6">
+        <main ref={mainRef} className="flex-1 w-full max-w-[1520px] px-s5 pt-s5 pb-s5">
+          <div data-reveal className="mb-s4 flex items-end justify-between gap-s4">
             <div className="min-w-0">
-              <h1 className="text-2xl font-medium text-ink">{title}</h1>
-              {description && <p className="mt-1 text-sm text-ink-2">{description}</p>}
+              <h1 className="text-2xl font-semibold text-ink">{title}</h1>
+              {description && <p className="mt-s1 text-sm text-ink-2">{description}</p>}
             </div>
-            {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
+            {actions && <div className="flex items-center gap-s2 shrink-0">{actions}</div>}
           </div>
           {children}
         </main>

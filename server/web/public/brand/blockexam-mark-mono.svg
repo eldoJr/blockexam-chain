@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="BlockExam">
+  <!-- BlockExam mark, single color. Inherits currentColor when inlined; defaults to brand text grey. -->
+  <defs>
+    <mask id="be-cut-mono" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+      <rect width="32" height="32" fill="#fff"/>
+      <rect x="0" y="15" width="32" height="8" fill="#000"/>
+      <rect x="17.75" y="0" width="14.25" height="11.25" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="currentColor" color="#333333">
+    <path d="M7 3H19.25L26 9.75V29H7Z" mask="url(#be-cut-mono)"/>
+    <path d="M19.25 3.5V9.75H25.5Z" fill-opacity="0.45"/>
+    <rect x="3" y="16.5" width="8" height="5"/>
+    <rect x="12.5" y="16.5" width="7" height="5"/>
+    <rect x="21" y="16.5" width="8" height="5"/>
+  </g>
+</svg>

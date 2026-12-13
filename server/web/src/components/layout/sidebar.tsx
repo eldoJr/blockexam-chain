@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutGrid, FileText, FileCode2, Route, ScrollText, ShieldAlert, Activity, BookOpen, LifeBuoy } from 'lucide-react';
-import logo from '../../assets/images/logo.png';
+import { Logo } from '../ui/BrandMark';
 import { alerts } from '../../data/mock';
 
 interface NavItem {
@@ -34,24 +34,26 @@ const groups: { label?: string; items: NavItem[] }[] = [
   },
 ];
 
+// Active: raised surface plus a 4px red marker, the only red in the chrome.
 const rowClass = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-2.5 h-8 px-2.5 rounded-lg text-sm transition-colors duration-150 ${
-    isActive ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_rgb(23_23_23/0.06)]' : 'text-ink-2 hover:text-ink hover:bg-raised'
+  `flex items-center gap-s3 h-10 px-s4 text-sm transition-colors duration-150 ${
+    isActive ? 'bg-raised text-ink font-semibold shadow-[inset_4px_0_0_var(--accent)]' : 'text-ink-2 hover:text-ink hover:bg-raised/60'
   }`;
 
+const linkClass = 'flex items-center gap-s3 h-10 px-s4 text-sm text-ink-2 hover:text-ink hover:bg-raised/60 transition-colors';
+
+/** Charcoal navigation. Forced to the dark scheme so its tokens resolve dark in both themes. */
 export const Sidebar: React.FC = () => (
-  <aside className="w-60 h-screen flex flex-col bg-sidebar border-r border-line">
-    <div className="h-14 px-5 flex items-center gap-2.5 shrink-0">
-      <img src={logo} alt="" className="w-5 h-5" />
-      <span className="text-[15px] font-semibold text-ink">TechMoz</span>
-      <span className="text-[15px] text-ink-3">BlockExam</span>
+  <aside className="[color-scheme:dark] w-60 h-screen flex flex-col bg-sidebar text-ink">
+    <div className="h-16 px-s4 flex items-center gap-s2 shrink-0 border-b border-line">
+      <Logo size="sm" byline={false} />
     </div>
 
-    <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 pt-2">
+    <nav aria-label="Main" className="flex-1 overflow-y-auto py-s3">
       {groups.map((g, gi) => (
-        <div key={gi} className={gi > 0 ? 'mt-6' : ''}>
-          {g.label && <div className="px-2.5 mb-1 text-xs text-ink-3">{g.label}</div>}
-          <ul className="space-y-0.5">
+        <div key={gi} className={gi > 0 ? 'mt-s4' : ''}>
+          {g.label && <div className="px-s4 mb-s2 text-xs text-ink-3">{g.label}</div>}
+          <ul>
             {g.items.map((item) => (
               <li key={item.path}>
                 <NavLink to={item.path} className={rowClass}>
@@ -66,27 +68,27 @@ export const Sidebar: React.FC = () => (
       ))}
     </nav>
 
-    <div className="px-3 pb-4 shrink-0">
-      <ul className="space-y-0.5 mb-3">
+    <div className="shrink-0 border-t border-line pt-s2 pb-s3">
+      <ul>
         <li>
-          <a href="#guides" className="flex items-center gap-2.5 h-8 px-2.5 rounded-lg text-sm text-ink-2 hover:text-ink hover:bg-raised transition-colors">
+          <a href="#guides" className={linkClass}>
             <span className="w-4 flex justify-center text-ink-3"><BookOpen {...ICON} /></span>
             Guides
           </a>
         </li>
         <li>
-          <a href="#support" className="flex items-center gap-2.5 h-8 px-2.5 rounded-lg text-sm text-ink-2 hover:text-ink hover:bg-raised transition-colors">
+          <a href="#support" className={linkClass}>
             <span className="w-4 flex justify-center text-ink-3"><LifeBuoy {...ICON} /></span>
             Support
           </a>
         </li>
       </ul>
-      <div className="mx-1 px-3 py-2.5 rounded-lg border border-line bg-surface">
-        <div className="flex items-center gap-2 text-xs text-ink">
+      <div className="mx-s4 mt-s2 px-s3 py-s2 border border-line">
+        <div className="flex items-center gap-s2 text-xs text-ink">
           <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-positive" />
           Polygon network
         </div>
-        <div className="mt-0.5 pl-3.5 font-mono text-2xs text-ink-3">4 of 5 validators in sync</div>
+        <div className="mt-s1 pl-s3 text-xs text-ink-3">4 of 5 validators in sync</div>
       </div>
     </div>
   </aside>

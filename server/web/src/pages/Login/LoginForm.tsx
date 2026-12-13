@@ -27,7 +27,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
   return (
     <AuthLayout>
       <div data-reveal>
-        <h1 className="text-3xl font-medium text-ink">Sign in</h1>
+        <h1 className="text-3xl font-semibold text-ink">Sign in</h1>
         <p className="mt-2 text-sm text-ink-2">For exam boards, registrars, examiners and auditors</p>
       </div>
 

@@ -53,15 +53,15 @@ export const CustodyTracking: React.FC = () => {
                     type="button"
                     onClick={() => setPaperId(p.id)}
                     aria-pressed={active}
-                    className={`w-full text-left px-3 py-2.5 rounded-lg transition-colors duration-150 ${
-                      active ? 'bg-canvas shadow-[inset_0_0_0_1px_rgb(23_23_23/0.08)]' : 'hover:bg-canvas'
+                    className={`w-full text-left px-4 py-2 rounded-lg transition-colors duration-150 ${
+                      active ? 'bg-canvas shadow-[inset_4px_0_0_var(--accent)] bg-raised' : 'hover:bg-canvas'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm font-medium text-ink">{p.code}</span>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-sm font-semibold text-ink">{p.code}</span>
                       <Badge tone={paperStatus[p.status].tone}>{paperStatus[p.status].label}</Badge>
                     </div>
-                    <div className="mt-0.5 flex items-center justify-between gap-3">
+                    <div className="mt-0.5 flex items-center justify-between gap-4">
                       <span className="text-xs text-ink-2">{p.subject}</span>
                       <Seal hash={p.hash} sealed={p.status === 'locked'} />
                     </div>
@@ -87,19 +87,19 @@ export const CustodyTracking: React.FC = () => {
             {events.map((e) => {
               const pending = e.tx === 'pending';
               return (
-                <li key={e.id} data-step className="relative grid grid-cols-[20px_1fr_auto] gap-x-4 pb-5 last:pb-0">
+                <li key={e.id} data-step className="relative grid grid-cols-[20px_1fr_auto] gap-x-4 pb-6 last:pb-0">
                   <span
                     aria-hidden
                     className={`relative z-[1] mt-0.5 w-[19px] h-[19px] rounded-full inline-flex items-center justify-center border ${
-                      pending ? 'bg-surface border-line-strong text-ink-3' : 'bg-ink border-ink text-white'
+                      pending ? 'bg-surface border-line-strong text-ink-3' : 'bg-ink border-ink text-on-ink'
                     }`}
                   >
                     {pending ? <Clock size={10} strokeWidth={2} /> : <Check size={11} strokeWidth={2.5} />}
                   </span>
                   <div className="min-w-0">
-                    <h3 className={`text-sm font-medium ${pending ? 'text-ink-2' : 'text-ink'}`}>{e.stage}</h3>
+                    <h3 className={`text-sm font-semibold ${pending ? 'text-ink-2' : 'text-ink'}`}>{e.stage}</h3>
                     <p className="text-sm text-ink-2 mt-0.5">{e.detail}</p>
-                    <div className="mt-1 flex items-center gap-3 text-xs text-ink-3">
+                    <div className="mt-1 flex items-center gap-4 text-xs text-ink-3">
                       <span>{e.actor}</span>
                       <span className="font-mono">{pending ? 'Not yet on chain' : `tx ${e.tx}`}</span>
                       {e.verified && (

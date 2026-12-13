@@ -9,7 +9,7 @@ import { formatDateTime, severity } from '../../data/format';
 
 type Filter = 'open' | 'acknowledged' | 'all';
 const EASE = [0.22, 1, 0.36, 1] as const;
-const rail: Record<Severity, string> = { critical: 'bg-negative', high: 'bg-caution', medium: 'bg-accent', low: 'bg-ink-3' };
+const rail: Record<Severity, string> = { critical: 'bg-negative', high: 'bg-caution', medium: 'bg-ink-2', low: 'bg-line-strong' };
 
 export const SecurityAlerts: React.FC = () => {
   const reduce = useReducedMotion();
@@ -70,15 +70,15 @@ export const SecurityAlerts: React.FC = () => {
                   transition={{ duration: 0.2, ease: EASE }}
                   className="relative border-b border-line last:border-b-0"
                 >
-                  <div className={`grid grid-cols-[4px_88px_1fr_auto] items-start gap-x-4 px-5 py-4 transition-colors ${a.acknowledged ? '' : 'hover:bg-canvas'}`}>
+                  <div className={`grid grid-cols-[4px_88px_1fr_auto] items-start gap-x-4 px-6 py-4 transition-colors ${a.acknowledged ? '' : 'hover:bg-canvas'}`}>
                     <span aria-hidden className={`self-stretch rounded-full ${rail[a.severity]} ${a.acknowledged ? 'opacity-25' : ''}`} />
                     <div className="pt-px">
                       <Badge tone={a.acknowledged ? 'neutral' : severity[a.severity].tone}>{severity[a.severity].label}</Badge>
                     </div>
                     <div className="min-w-0">
-                      <h3 className={`text-sm font-medium ${a.acknowledged ? 'text-ink-2' : 'text-ink'}`}>{a.title}</h3>
+                      <h3 className={`text-sm font-semibold ${a.acknowledged ? 'text-ink-2' : 'text-ink'}`}>{a.title}</h3>
                       <p className="text-sm text-ink-2 mt-0.5">{a.detail}</p>
-                      <div className="mt-1.5 text-xs text-ink-3">
+                      <div className="mt-2 text-xs text-ink-3">
                         {a.source} · <time dateTime={a.at}>{formatDateTime(a.at)}</time>
                         {a.acknowledged && ' · Acknowledged'}
                       </div>

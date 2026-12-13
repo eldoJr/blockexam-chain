@@ -43,10 +43,10 @@ export const VerifyOTP: React.FC<VerifyOTPProps> = ({ email, onVerified, onBack 
   return (
     <AuthLayout>
       <div data-reveal>
-        <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink transition-colors">
+        <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink transition-colors">
           <ArrowLeft size={14} strokeWidth={1.75} /> Back
         </button>
-        <h1 className="text-3xl font-medium text-ink">Check your email</h1>
+        <h1 className="text-3xl font-semibold text-ink">Check your email</h1>
         <p className="mt-2 text-sm text-ink-2">
           We sent a 6-digit code to <span className="text-ink">{mask(email)}</span>
         </p>

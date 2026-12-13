@@ -28,7 +28,7 @@ export const Input: React.FC<InputProps> = ({ label, error, icon, className = ''
         />
       </div>
       {error && (
-        <p id={errorId} className="mt-1.5 text-xs text-negative">
+        <p id={errorId} className="mt-2 text-xs text-negative">
           {error}
         </p>
       )}

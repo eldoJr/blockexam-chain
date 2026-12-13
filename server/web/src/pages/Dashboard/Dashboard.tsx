@@ -94,7 +94,7 @@ export const Dashboard: React.FC = () => {
             className="col-span-12 xl:col-span-4"
             action={<Badge tone={paperStatus[next.status].tone}>{paperStatus[next.status].label}</Badge>}
           >
-            <div className="px-2 pt-1 pb-3">
+            <div className="px-2 pt-1 pb-4">
               <SealedSheet code={next.code} subject={next.subject} questions={next.questions} hash={next.hash} />
             </div>
             <div className="mt-4 flex items-end justify-between gap-4">
@@ -107,7 +107,7 @@ export const Dashboard: React.FC = () => {
                 <Seal hash={next.hash} className="mt-1" />
               </div>
             </div>
-            <ul className="mt-4 pt-3 border-t border-line space-y-2">
+            <ul className="mt-4 pt-4 border-t border-line space-y-2">
               {upcoming.slice(1, 3).map((p) => (
                 <li key={p.id} className="flex items-center justify-between text-sm">
                   <span className="text-ink">
@@ -136,7 +136,7 @@ export const Dashboard: React.FC = () => {
 
         <div className="col-span-12 xl:col-span-4 grid gap-4 content-start">
           <Panel title="Signed in now" description={`${roles.reduce((a, r) => a + r.online, 0)} people across 4 roles`}>
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {roles.map((r) => (
                 <li key={r.role}>
                   <div className="flex items-center justify-between text-sm">
@@ -145,7 +145,7 @@ export const Dashboard: React.FC = () => {
                       {r.online} / {r.total}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1 rounded-full bg-raised overflow-hidden">
+                  <div className="mt-2 h-1 rounded-full bg-raised overflow-hidden">
                     <div className="h-full rounded-full bg-ink/70" style={{ width: `${(r.online / r.total) * 100}%` }} />
                   </div>
                 </li>

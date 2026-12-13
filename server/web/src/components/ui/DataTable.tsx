@@ -20,9 +20,10 @@ interface DataTableProps<T> {
   maxHeight?: string;
 }
 
-/** Semantic, scrollable, keyboard-reachable table with sticky header. */
+/** Semantic, scrollable, keyboard-reachable table with a sticky header. */
 export function DataTable<T>({ caption, columns, rows, rowKey, onRowClick, selectedKey, empty = 'No records', maxHeight = 'max-h-[480px]' }: DataTableProps<T>) {
   const captionId = useId();
+  const edge = (i: number) => `${i === 0 ? 'pl-s4' : ''} ${i === columns.length - 1 ? 'pr-s4' : ''}`;
   return (
     <div role="region" aria-labelledby={captionId} tabIndex={0} className={`overflow-auto ${maxHeight} focus-visible:outline-offset-[-2px]`}>
       <table className="w-full text-sm border-separate border-spacing-0">
@@ -35,9 +36,9 @@ export function DataTable<T>({ caption, columns, rows, rowKey, onRowClick, selec
               <th
                 key={c.key}
                 scope="col"
-                className={`sticky top-0 z-[1] bg-canvas h-9 px-3 text-xs font-medium text-ink-3 border-y border-line whitespace-nowrap ${
+                className={`sticky top-0 z-[1] bg-surface h-10 px-s3 text-xs font-semibold text-ink-2 border-b border-ink/70 whitespace-nowrap ${
                   c.align === 'right' ? 'text-right' : 'text-left'
-                } ${i === 0 ? 'pl-5' : ''} ${i === columns.length - 1 ? 'pr-5' : ''}`}
+                } ${edge(i)}`}
               >
                 {c.header}
               </th>
@@ -47,7 +48,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, onRowClick, selec
         <tbody>
           {rows.length === 0 && (
             <tr>
-              <td colSpan={columns.length} className="px-5 py-12 text-center text-sm text-ink-3">
+              <td colSpan={columns.length} className="px-s4 py-s5 text-center text-sm text-ink-3">
                 {empty}
               </td>
             </tr>
@@ -71,16 +72,14 @@ export function DataTable<T>({ caption, columns, rows, rowKey, onRowClick, selec
                 }
                 tabIndex={onRowClick ? 0 : undefined}
                 aria-selected={onRowClick ? selected : undefined}
-                className={`group transition-colors duration-150 focus-visible:outline-offset-[-2px] ${onRowClick ? 'cursor-pointer' : ''} ${
-                  selected ? 'bg-accent-soft/70' : 'hover:bg-canvas'
-                }`}
+                className={`transition-colors duration-150 focus-visible:outline-offset-[-2px] ${onRowClick ? 'cursor-pointer' : ''} ${selected ? 'bg-raised' : 'hover:bg-canvas'}`}
               >
                 {columns.map((c, i) => (
                   <td
                     key={c.key}
-                    className={`h-11 px-3 border-b border-line text-ink-2 whitespace-nowrap ${c.align === 'right' ? 'text-right tabular-nums' : ''} ${
-                      i === 0 ? `pl-5 ${selected ? 'shadow-[inset_2px_0_0_theme(colors.accent.DEFAULT)]' : ''}` : ''
-                    } ${i === columns.length - 1 ? 'pr-5' : ''} ${c.className ?? ''}`}
+                    className={`h-12 px-s3 border-b border-line text-ink-2 whitespace-nowrap ${c.align === 'right' ? 'text-right tabular-nums' : ''} ${edge(i)} ${
+                      i === 0 && selected ? 'shadow-[inset_4px_0_0_var(--accent)]' : ''
+                    } ${c.className ?? ''}`}
                   >
                     {c.render(row)}
                   </td>

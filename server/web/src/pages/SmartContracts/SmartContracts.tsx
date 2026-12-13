@@ -18,7 +18,7 @@ const status: Record<Contract['status'], { label: string; tone: Tone }> = {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-  <div className="flex items-start justify-between gap-6 py-2.5 text-sm">
+  <div className="flex items-start justify-between gap-6 py-2 text-sm">
     <dt className="text-ink-2 shrink-0">{label}</dt>
     <dd className="text-ink text-right min-w-0">{children}</dd>
   </div>
@@ -51,7 +51,7 @@ export const SmartContracts: React.FC = () => {
   };
 
   const columns: Column<Contract>[] = [
-    { key: 'name', header: 'Contract', render: (c) => <span className="font-medium text-ink">{c.name}</span> },
+    { key: 'name', header: 'Contract', render: (c) => <span className="font-semibold text-ink">{c.name}</span> },
     { key: 'kind', header: 'Type', render: (c) => c.kind },
     { key: 'paper', header: 'Covers', render: (c) => c.paper },
     { key: 'calls', header: 'Calls', align: 'right', render: (c) => c.calls.toLocaleString('en-US') },
@@ -98,7 +98,7 @@ export const SmartContracts: React.FC = () => {
               exit={reduce ? undefined : { opacity: 0 }}
               transition={{ duration: 0.22, ease: EASE }}
             >
-              <h3 className="text-lg font-medium text-ink">{selected.name}</h3>
+              <h3 className="text-lg font-semibold text-ink">{selected.name}</h3>
               <div className="mt-1 flex items-center gap-2">
                 <code className="font-mono text-xs text-ink-3 truncate">{selected.address}</code>
                 <button type="button" onClick={copy} aria-label="Copy contract address" className="shrink-0 w-6 h-6 inline-flex items-center justify-center rounded-md text-ink-3 hover:text-ink hover:bg-raised transition-colors">
@@ -107,7 +107,7 @@ export const SmartContracts: React.FC = () => {
               </div>
 
               {paper && remaining !== null && selected.status !== 'revoked' && (
-                <div className="mt-4 rounded-lg bg-canvas border border-line px-4 py-3 flex items-end justify-between gap-4">
+                <div className="mt-4 rounded-lg bg-canvas border border-line px-4 py-4 flex items-end justify-between gap-4">
                   <div>
                     <div className="text-xs text-ink-3">{remaining > 0 ? `${selected.paper} opens in` : `${selected.paper}`}</div>
                     <div className="mt-0.5 font-mono text-xl tabular-nums text-ink">{countdown(remaining)}</div>
@@ -116,7 +116,7 @@ export const SmartContracts: React.FC = () => {
                 </div>
               )}
 
-              <dl className="mt-3 divide-y divide-line">
+              <dl className="mt-4 divide-y divide-line">
                 <Row label="Type">{selected.kind}</Row>
                 <Row label="Network">{selected.network}</Row>
                 <Row label="Covers">{selected.paper}</Row>
@@ -145,9 +145,9 @@ export const SmartContracts: React.FC = () => {
 
       <Modal isOpen={confirmRevoke} onClose={() => setConfirmRevoke(false)} title="Revoke this contract" size="sm">
         <p className="text-sm text-ink-2">
-          Revoking <span className="text-ink font-medium">{selected.name}</span> closes all access to {selected.paper}. The revocation is written on chain and cannot be undone.
+          Revoking <span className="text-ink font-semibold">{selected.name}</span> closes all access to {selected.paper}. The revocation is written on chain and cannot be undone.
         </p>
-        <div className="flex justify-end gap-2 mt-5">
+        <div className="flex justify-end gap-2 mt-6">
           <Button variant="secondary" onClick={() => setConfirmRevoke(false)}>
             Cancel
           </Button>
