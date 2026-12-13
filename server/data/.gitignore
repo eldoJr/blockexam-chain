@@ -1,0 +1,4 @@
+# SQLite database created by server/backend (npm run seed / npm run dev)
+*.db
+*.db-wal
+*.db-shm

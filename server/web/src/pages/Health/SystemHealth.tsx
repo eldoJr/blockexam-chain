@@ -119,11 +119,10 @@ const Content: React.FC<{ h: Health; series: number[] }> = ({ h, series }) => {
       </Panel>
 
       <Panel title="API host" className="col-span-12 xl:col-span-4">
-        <div className="grid grid-cols-3 gap-2 text-center">
+        <div className="grid grid-cols-2 gap-2 text-center">
           {[
-            { label: 'Load', value: cpuPct },
-            { label: 'System memory', value: h.process.memory.systemUsedPct },
-            { label: 'Heap', value: Math.min(100, Math.round((h.process.memory.heapUsedMb / Math.max(h.process.memory.rssMb, 1)) * 100)) },
+            { label: 'CPU load', value: cpuPct },
+            { label: 'Heap of process memory', value: Math.min(100, Math.round((h.process.memory.heapUsedMb / Math.max(h.process.memory.rssMb, 1)) * 100)) },
           ].map((r) => (
             <div key={r.label}>
               <CircularProgress value={r.value} size={68} label={`${r.label} usage`} />

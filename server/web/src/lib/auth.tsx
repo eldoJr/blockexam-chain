@@ -12,8 +12,6 @@ interface AuthState {
 
 const Ctx = createContext<AuthState | null>(null);
 
-export const ROLE_LABEL: Record<Role, string> = { admin: 'Administrator', registrar: 'Exam registrar', examiner: 'Examiner', invigilator: 'Invigilator', auditor: 'Auditor' };
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);

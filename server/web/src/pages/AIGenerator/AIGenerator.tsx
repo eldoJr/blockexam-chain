@@ -180,7 +180,7 @@ export const AIGenerator: React.FC = () => {
 
         <Panel title="Sealing pipeline" description={run ? `${run.paper.code} · live from the API` : 'Each step is written to the custody record and audit log'} className="col-span-12 xl:col-span-7">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-6">
-            <ol className="relative" aria-live="polite">
+            <ol className="relative min-w-0" aria-live="polite">
               {STAGES.map((s, i) => {
                 const done = Boolean(run?.done.has(s.id));
                 const active = run?.active === s.id && !done;
@@ -209,7 +209,7 @@ export const AIGenerator: React.FC = () => {
               })}
             </ol>
 
-            <div className="min-h-[220px] flex flex-col justify-center">
+            <div className="min-w-0 min-h-[220px] flex flex-col justify-center">
               <AnimatePresence mode="wait" initial={false}>
                 {run?.result ? (
                   <motion.div key={run.paper.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Download, Search, ShieldCheck, ArrowDownUp, X } from 'lucide-react';
+import { Check, Clock, Download, Search, ShieldCheck, ArrowDownUp, X } from 'lucide-react';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { Panel, Button, Badge, StatCard, DataTable, Tabs } from '../../components/ui';
 import type { Column } from '../../components/ui';
@@ -24,10 +24,10 @@ function useDebounced<T>(value: T, ms: number) {
   return v;
 }
 
-const ProofRow: React.FC<{ ok: boolean; label: string; detail?: string }> = ({ ok, label, detail }) => (
+const ProofRow: React.FC<{ ok: boolean; label: string; detail?: string; pending?: boolean }> = ({ ok, label, detail, pending }) => (
   <li className="flex items-start gap-s2 py-s2">
-    <span aria-hidden className={`mt-0.5 w-4 h-4 shrink-0 inline-flex items-center justify-center text-on-ink ${ok ? 'bg-positive' : 'bg-negative'}`}>
-      {ok ? <Check size={11} strokeWidth={3} /> : <X size={11} strokeWidth={3} />}
+    <span aria-hidden className={`mt-0.5 w-4 h-4 shrink-0 inline-flex items-center justify-center ${pending ? 'border border-line-strong text-ink-3' : ok ? 'bg-positive text-on-ink' : 'bg-negative text-on-ink'}`}>
+      {pending ? <Clock size={10} strokeWidth={2} /> : ok ? <Check size={11} strokeWidth={3} /> : <X size={11} strokeWidth={3} />}
     </span>
     <span className="min-w-0">
       <span className="block text-sm text-ink">{label}</span>
@@ -98,10 +98,10 @@ export const AuditPanel: React.FC = () => {
 
   const columns: Column<AuditEntry>[] = [
     { key: 'seq', header: 'Entry', render: (e) => <span className="font-mono text-xs tabular-nums">#{e.seq}</span> },
-    { key: 'at', header: 'Time', render: (e) => <span className="text-ink-2">{formatDateTime(e.at)}</span> },
+    { key: 'at', header: 'Time', render: (e) => <span className="text-ink-2">{selected ? formatDateTime(e.at).replace(' UTC', '') : formatDateTime(e.at)}</span> },
     { key: 'action', header: 'Action', render: (e) => <span className="text-ink">{e.action}</span> },
-    { key: 'actor', header: 'Actor', render: (e) => <span className="font-mono text-xs">{e.actor}</span> },
-    { key: 'target', header: 'Target', render: (e) => e.target },
+    { key: 'actor', header: 'Actor', render: (e) => <span className={`block font-mono text-xs truncate ${selected ? 'max-w-[140px]' : 'max-w-[240px]'}`} title={e.actor}>{e.actor}</span> },
+    { key: 'target', header: 'Target', render: (e) => <span className={`block truncate ${selected ? 'max-w-[110px]' : 'max-w-[200px]'}`} title={e.target}>{e.target}</span> },
     { key: 'ok', header: 'Result', align: 'right', render: (e) => <Badge tone={outcomeTone[e.outcome]}>{outcomeLabel[e.outcome]}</Badge> },
   ];
 
@@ -165,7 +165,7 @@ export const AuditPanel: React.FC = () => {
                 </div>
               </div>
 
-              <DataTable caption="Audit log entries" columns={columns} rows={items} rowKey={(e) => e.id} selectedKey={selected?.id} onRowClick={select} empty="No entries match these filters" maxHeight="max-h-[560px]" />
+              <DataTable caption="Audit log entries" columns={selected ? columns.filter((c) => c.key !== 'actor') : columns} rows={items} rowKey={(e) => e.id} selectedKey={selected?.id} onRowClick={select} empty="No entries match these filters" maxHeight="max-h-[560px]" />
 
               <div className="flex items-center justify-between h-12 px-6 text-xs text-ink-3">
                 <span className="tabular-nums">
@@ -217,6 +217,7 @@ export const AuditPanel: React.FC = () => {
                       <ProofRow ok={proof.chainIntact} label={`Hash chain intact from entry #1 to #${proof.entry.seq}`} />
                       <ProofRow
                         ok={Boolean(proof.anchor?.valid)}
+                        pending={!proof.anchor}
                         label={proof.anchor ? `Covered by the anchor in block ${proof.anchor.blockNumber}` : 'Not anchored yet (anchors run every minute)'}
                         detail={proof.anchor ? `tx ${shortHash(proof.anchor.txHash, 10, 6)}` : undefined}
                       />

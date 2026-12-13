@@ -79,10 +79,9 @@ const Content: React.FC<{ c: Contracts; refetch: () => void }> = ({ c, refetch }
 
   const columns: Column<TimeLock>[] = [
     { key: 'code', header: 'Paper', render: (t) => <span className="font-semibold text-ink">{t.code}</span> },
-    { key: 'subject', header: 'Subject', render: (t) => t.subject },
-    { key: 'unlock', header: 'Opens', render: (t) => formatDateTime(t.unlockAt) },
+    { key: 'unlock', header: 'Unlocks', render: (t) => formatDateTime(t.unlockAt) },
     { key: 'block', header: 'Block', align: 'right', render: (t) => <span className="font-mono text-xs">{t.blockNumber ?? '—'}</span> },
-    { key: 'calls', header: 'Opens recorded', align: 'right', render: (t) => t.accessCount },
+    { key: 'calls', header: 'Opens', align: 'right', render: (t) => t.accessCount },
     { key: 'status', header: 'Status', align: 'right', render: (t) => <Badge tone={status[t.status].tone}>{status[t.status].label}</Badge> },
   ];
 

@@ -68,7 +68,7 @@ const Timeline: React.FC<{ paper: Paper }> = ({ paper }) => {
                   <p className="text-sm text-ink-2 mt-0.5">{e.detail}</p>
                   <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-3">
                     <span>{e.actor}</span>
-                    <span className="font-mono">{e.txHash ? `tx ${shortHash(e.txHash, 8, 4)} · block ${e.blockNumber}` : pending ? 'Scheduled' : 'Off chain'}</span>
+                    <span className="font-mono">{e.txHash ? `tx ${shortHash(e.txHash, 8, 4)} · block ${e.blockNumber}` : pending ? 'Scheduled' : 'Custody record'}</span>
                     {e.verified && (
                       <span className="inline-flex items-center gap-1 text-positive">
                         <ShieldCheck size={12} strokeWidth={1.75} /> Recorded

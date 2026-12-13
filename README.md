@@ -73,70 +73,49 @@ blockexam-chain/
 
 ## 🛠️ Technology Stack
 
-### Blockchain & Security
-- **Ethereum/Polygon** for smart contracts
-- **Web3.js** for blockchain integration
-- **Solidity** for smart contract development
-- **IPFS** for decentralized storage
-- **AES-256** encryption for question papers
-
-### AI & Machine Learning
-- **TensorFlow.js** for question generation
-- **Natural Language Processing** for content analysis
-- **OpenAI API** for advanced question creation
-- **Pattern Recognition** for security monitoring
-
-### Backend Services
-- **Node.js** with Express framework
-- **JWT** for secure authentication
-- **bcrypt** for password hashing
-- **node-cron** for time-locked operations
-
-### Frontend
-- **React 19.2.0** with TypeScript
-- **Vite** for development and building
-- **Tailwind CSS** for responsive design
-- **Web3 Integration** for blockchain connectivity
+| Layer | What it uses |
+| --- | --- |
+| Frontend (`server/web`) | React 19, TypeScript, Vite, Tailwind with design tokens, Motion and GSAP |
+| API (`server/backend`) | Node.js 24+ running TypeScript directly, Express 5, zod validation, SQLite (`node:sqlite`) |
+| Cryptography | AES-256-GCM, Shamir secret sharing 3 of 5, SHA-256, HKDF, scrypt, Ed25519 (Node `crypto`) |
+| Blockchain (`server/contracts`) | Solidity `ExamRegistry` (solc 0.8.39) and ethers v6; a built-in signed ledger offline, or any EVM network such as Polygon Amoy |
+| Question generation | Any OpenAI-compatible model with structured output, or the offline parameterised generator |
+| Auth | Password plus one-time code, HS256 session JWT in an HttpOnly SameSite=Strict cookie, server-side sessions, lockout |
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd blockexam-chain
-   ```
-
-2. **Navigate to the web application**
-   ```bash
-   cd server/web
-   ```
-
-3. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-4. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:5173`
-
-### Available Scripts
+Prerequisite: Node.js 24 or newer.
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run lint     # Run ESLint
-npm run preview  # Preview production build
+# 1. API
+cd server/backend
+npm install
+npm run seed        # demo users and six sealed papers; one opens about a minute later
+npm run dev         # http://localhost:4000/api
+
+# 2. Web app, in a second terminal
+cd server/web
+npm install
+npm run dev         # http://localhost:5173
+```
+
+Sign in as `registrar@blockexam.dev` with password `BlockExam-2026`. In demo mode the one-time code is shown on screen. Other roles and the full API are in [server/backend/API.md](server/backend/API.md).
+
+**Five-minute demo**
+1. Paper generation: create a paper and watch it seal live, step by step.
+2. Custody: try to open a sealed paper. The time-lock refuses it, and Security alerts shows a critical alert.
+3. Custody: open `CHEM-110`, which its time-lock released after seeding. The open is recorded on chain.
+4. Audit log: verify any entry against its on-chain anchor.
+
+### Scripts
+
+```bash
+# server/backend
+npm run dev | start | seed | test | typecheck
+# server/web
+npm run dev | build | lint | preview
+# server/contracts
+npm run compile | node | deploy
 ```
 
 ## 🔐 Security Workflow
