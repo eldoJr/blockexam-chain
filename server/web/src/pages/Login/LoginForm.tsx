@@ -1,27 +1,30 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { Button } from '../../components/ui';
 import { AuthLayout } from './AuthLayout';
 
 interface LoginFormProps {
-  onSuccess: (email: string) => void;
+  onSubmit: (email: string, password: string) => Promise<void>;
 }
 
-export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
+export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
     setIsLoading(true);
-    // Simulated API call until the auth service is wired in.
-    setTimeout(() => {
+    setError(null);
+    try {
+      await onSubmit(email, password);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign-in failed');
       setIsLoading(false);
-      onSuccess(email);
-    }, 1200);
+    }
   };
 
   return (
@@ -31,7 +34,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
         <p className="mt-2 text-sm text-ink-2">For exam boards, registrars, examiners and auditors</p>
       </div>
 
-      <form data-reveal onSubmit={handleSubmit} className="mt-8 space-y-4" method="post">
+      <form data-reveal onSubmit={handleSubmit} className="mt-8 space-y-4" method="post" noValidate={false}>
+        {error && (
+          <div role="alert" className="flex items-start gap-s2 px-s3 py-s2 bg-negative-soft text-negative text-sm border-l-4 border-negative">
+            <AlertCircle size={16} strokeWidth={1.75} className="mt-0.5 shrink-0" />
+            {error}
+          </div>
+        )}
         <div>
           <label htmlFor="email" className="label">Work email</label>
           <input
@@ -76,11 +85,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
             </button>
           </div>
         </div>
-
-        <label className="flex items-center gap-2 text-sm text-ink-2 cursor-pointer select-none">
-          <input type="checkbox" name="remember" className="w-4 h-4 rounded" />
-          Trust this device for 30 days
-        </label>
 
         <Button type="submit" variant="primary" size="lg" className="w-full !mt-6" loading={isLoading}>
           Sign in

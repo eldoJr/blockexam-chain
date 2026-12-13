@@ -1,11 +1,10 @@
 import React, { useRef } from 'react';
 import { Logo } from '../../components/ui/BrandMark';
 import { SealedSheet } from '../../components/visual/SealedSheet';
-import { papers } from '../../data/mock';
-import { formatDateTime } from '../../data/format';
 import { useReveal } from '../../lib/motion';
 
-const featured = papers[0];
+/** Illustration only: the sign-in page is public, so it shows no real paper. */
+const featured = { code: 'MATH-101', subject: 'Calculus I', questions: 40, hash: '0x9f2c4a1b7de35c08a6b19e4f2d7c80a3b5e16f94c2d8a07b3e51f6a9c4d20b81' };
 
 /** Split sign-in layout: form on a light surface, a sealed paper on charcoal. */
 export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -39,7 +38,7 @@ export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }
         <div data-reveal className="relative mt-16 max-w-[420px]">
           <p className="text-xl font-semibold text-ink [text-wrap:balance]">Sealed at generation. Opened only at exam time.</p>
           <p className="mt-s3 text-sm text-ink-2 [text-wrap:pretty]">
-            {featured.code} opens {formatDateTime(featured.unlockAt)}. Until then no examiner, administrator or developer can read it, and every attempt is written to the chain.
+            Each paper is encrypted the moment it is generated and its key is split between five custodians. A smart contract releases it at the exam time, and not a second earlier. Every attempt to open it is written to the chain.
           </p>
         </div>
       </aside>

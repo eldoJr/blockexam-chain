@@ -1,0 +1,387 @@
+{
+  "contractName": "ExamRegistry",
+  "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyRegistered",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "unlockAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        }
+      ],
+      "name": "InvalidUnlock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotRegistrar",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "unlockAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "nowTs",
+          "type": "uint64"
+        }
+      ],
+      "name": "PaperLocked",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PaperRevoked",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "lastSeq",
+          "type": "uint256"
+        }
+      ],
+      "name": "StaleAnchor",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnknownPaper",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "actor",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "count",
+          "type": "uint32"
+        }
+      ],
+      "name": "AccessRecorded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "headHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "toSeq",
+          "type": "uint256"
+        }
+      ],
+      "name": "AuditAnchored",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "contentHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "unlockAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "PaperRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "PaperRevocation",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "RegistrarSet",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "headHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "toSeq",
+          "type": "uint256"
+        }
+      ],
+      "name": "anchorAudit",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "auditHead",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "auditSeq",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getPaper",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "contentHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "unlockAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "registeredAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bool",
+          "name": "revoked",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint32",
+          "name": "accessCount",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "isUnlocked",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "actor",
+          "type": "bytes32"
+        }
+      ],
+      "name": "recordAccess",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "contentHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "unlockAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "registerPaper",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "registrars",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paperId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "revokePaper",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setRegistrar",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a0604052348015600f57600080fd5b5033608081905260008181526020818152604091829020805460ff1916600190811790915591519182527fb5e93f625be9cf4b25a2f505df040e38bd35ed584b62730dd64b7eaf145e8c6e910160405180910390a26080516108f9610086600039600081816101a0015261064e01526108f96000f3fe608060405234801561001057600080fd5b50600436106100a95760003560e01c80636d0af90e116100715780636d0af90e1461016157806389aeca76146101785780638da5cb5b1461019b5780639c432505146101da578063c1bf1dcf146101e3578063f1c9ad7e146101f657600080fd5b80632c09b9a2146100ae57806331c41868146100c35780633dadc1e1146100d65780634e1aeb8b146100fe578063697cf36714610111575b600080fd5b6100c16100bc3660046107d4565b610209565b005b6100c16100d136600461081a565b6103ba565b6100e96100e436600461083c565b6104de565b60405190151581526020015b60405180910390f35b6100c161010c36600461083c565b61053e565b61012461011f36600461083c565b6105ed565b6040805195865267ffffffffffffffff948516602087015292909316918401919091521515606083015263ffffffff16608082015260a0016100f5565b61016a60035481565b6040519081526020016100f5565b6100e961018636600461086c565b60006020819052908152604090205460ff1681565b6101c27f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100f5565b61016a60025481565b6100c16101f1366004610887565b610643565b6100c161020436600461081a565b6106e9565b3360009081526020819052604090205460ff1661023957604051632ad9535160e01b815260040160405180910390fd5b60008381526001602081905260409091200154600160401b900467ffffffffffffffff161561027b57604051630ea075bf60e21b815260040160405180910390fd5b4267ffffffffffffffff808216908316116102c2576040516379773e1f60e01b815267ffffffffffffffff8084166004830152821660248201526044015b60405180910390fd5b6040805160a08101825284815267ffffffffffffffff8481166020808401828152868416858701908152600060608701818152608088018281528d83526001808752928a90209851895593519790910180549251915193519787166fffffffffffffffffffffffffffffffff1990931692909217600160401b91909616029490941764ffffffffff60801b1916600160801b9115159190910263ffffffff60881b191617600160881b63ffffffff909516949094029390931790915582518681529182015285917fb67ed6169ebd54f4f730aec48489463150a833a4489b57bcbf1749b0751bc962910160405180910390a250505050565b3360009081526020819052604090205460ff166103ea57604051632ad9535160e01b815260040160405180910390fd5b60006103f583610788565b6001810154909150600160801b900460ff161561042557604051638988380d60e01b815260040160405180910390fd5b600181015467ffffffffffffffff1642101561046f57600181015460405163b7d2a81960e01b815267ffffffffffffffff91821660048201524290911660248201526044016102b9565b6001818101805463ffffffff60881b198116600160881b9182900463ffffffff90811690940184168202179182905560405191049091168152829084907f975633e288fada2a9086100e41cd7ea9a95100d75af40f2523e88c1ea1eb3b769060200160405180910390a3505050565b6000818152600160208190526040822090810154600160401b900467ffffffffffffffff161580159061051d57506001810154600160801b900460ff16155b80156105375750600181015467ffffffffffffffff164210155b9392505050565b3360009081526020819052604090205460ff1661056e57604051632ad9535160e01b815260040160405180910390fd5b600061057982610788565b6001810154909150600160801b900460ff16156105a957604051638988380d60e01b815260040160405180910390fd5b60018101805460ff60801b1916600160801b17905560405182907f22c401554865ee936bf5876810385bf7a9963f063d2beaec83cf79a06179565d90600090a25050565b6000806000806000806105ff87610788565b8054600190910154909867ffffffffffffffff8083169950600160401b8304169750600160801b820460ff169650600160881b90910463ffffffff16945092505050565b336001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000161461068c576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b03821660008181526020818152604091829020805460ff191685151590811790915591519182527fb5e93f625be9cf4b25a2f505df040e38bd35ed584b62730dd64b7eaf145e8c6e910160405180910390a25050565b3360009081526020819052604090205460ff1661071957604051632ad9535160e01b815260040160405180910390fd5b600354811161074157600354604051633e9ea38960e21b81526004016102b991815260200190565b6002829055600381905560408051838152602081018390527fbab9c654a2489721fd85adf08a1fe56f7271a184d6868bdc49a280809ab5c111910160405180910390a15050565b60008181526001602081905260408220908101549091600160401b90910467ffffffffffffffff1690036107cf57604051632ef0c6d760e11b815260040160405180910390fd5b919050565b6000806000606084860312156107e957600080fd5b8335925060208401359150604084013567ffffffffffffffff8116811461080f57600080fd5b809150509250925092565b6000806040838503121561082d57600080fd5b50508035926020909101359150565b60006020828403121561084e57600080fd5b5035919050565b80356001600160a01b03811681146107cf57600080fd5b60006020828403121561087e57600080fd5b61053782610855565b6000806040838503121561089a57600080fd5b6108a383610855565b9150602083013580151581146108b857600080fd5b80915050925092905056fea2646970667358221220ae1c02265ea5345e5fcf36ab685ff2a3f75bb68281f7abb75b1869458873e86864736f6c63430008270033"
+}

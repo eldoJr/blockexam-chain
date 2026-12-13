@@ -1,40 +1,51 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { AlertCircle, ArrowLeft, KeyRound } from 'lucide-react';
 import { Button } from '../../components/ui';
 import { AuthLayout } from './AuthLayout';
+import type { Challenge } from './Login';
 
 interface VerifyOTPProps {
-  email: string;
-  onVerified: () => void;
+  challenge: Challenge;
+  onVerify: (code: string) => Promise<void>;
+  onResend: () => Promise<void>;
   onBack: () => void;
 }
 
-const TTL = 300;
+const secondsLeft = (iso: string) => Math.max(0, Math.round((new Date(iso).getTime() - Date.now()) / 1000));
 
-const mask = (email: string) => {
-  const [user, domain] = email.split('@');
-  if (!domain) return email;
-  return `${user.slice(0, 2)}${'•'.repeat(Math.max(1, user.length - 2))}@${domain}`;
-};
-
-export const VerifyOTP: React.FC<VerifyOTPProps> = ({ email, onVerified, onBack }) => {
+export const VerifyOTP: React.FC<VerifyOTPProps> = ({ challenge, onVerify, onResend, onBack }) => {
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(TTL);
+  const [error, setError] = useState<string | null>(null);
+  const [timeLeft, setTimeLeft] = useState(() => secondsLeft(challenge.expiresAt));
 
   useEffect(() => {
-    const t = setInterval(() => setTimeLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
+    const t = setInterval(() => setTimeLeft(secondsLeft(challenge.expiresAt)), 1000);
     return () => clearInterval(t);
-  }, []);
+  }, [challenge.expiresAt]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\d{6}$/.test(code) || timeLeft === 0) return;
     setIsLoading(true);
-    setTimeout(() => {
+    setError(null);
+    try {
+      await onVerify(code);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Verification failed');
+      setCode('');
       setIsLoading(false);
-      onVerified();
-    }, 1000);
+    }
+  };
+
+  const resend = async () => {
+    setError(null);
+    setCode('');
+    try {
+      await onResend();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send a new code');
+    }
   };
 
   const mm = Math.floor(timeLeft / 60);
@@ -48,11 +59,28 @@ export const VerifyOTP: React.FC<VerifyOTPProps> = ({ email, onVerified, onBack 
         </button>
         <h1 className="text-3xl font-semibold text-ink">Check your email</h1>
         <p className="mt-2 text-sm text-ink-2">
-          We sent a 6-digit code to <span className="text-ink">{mask(email)}</span>
+          We sent a 6-digit code to <span className="text-ink">{challenge.emailHint}</span>
         </p>
       </div>
 
-      <form data-reveal onSubmit={handleSubmit} method="post" className="mt-8">
+      {challenge.devCode && (
+        <div data-reveal className="mt-6 flex items-center justify-between gap-s3 px-s3 py-s2 border border-line-strong bg-canvas">
+          <span className="flex items-center gap-s2 text-sm text-ink-2">
+            <KeyRound size={16} strokeWidth={1.5} className="text-ink-3" /> Demo mode code
+          </span>
+          <button type="button" onClick={() => setCode(challenge.devCode!)} className="font-mono text-base font-semibold tracking-[0.2em] text-ink link no-underline">
+            {challenge.devCode}
+          </button>
+        </div>
+      )}
+
+      <form data-reveal onSubmit={handleSubmit} method="post" className="mt-6">
+        {error && (
+          <div role="alert" className="mb-s3 flex items-start gap-s2 px-s3 py-s2 bg-negative-soft text-negative text-sm border-l-4 border-negative">
+            <AlertCircle size={16} strokeWidth={1.75} className="mt-0.5 shrink-0" />
+            {error}
+          </div>
+        )}
         <label htmlFor="otp" className="label">Verification code</label>
         <p id="otp-hint" className="text-xs text-ink-3 mb-2">
           {timeLeft > 0 ? (
@@ -72,6 +100,7 @@ export const VerifyOTP: React.FC<VerifyOTPProps> = ({ email, onVerified, onBack 
           pattern="\d{6}"
           maxLength={6}
           required
+          autoFocus
           aria-describedby="otp-hint"
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -86,14 +115,7 @@ export const VerifyOTP: React.FC<VerifyOTPProps> = ({ email, onVerified, onBack 
 
       <p data-reveal className="mt-6 text-sm text-ink-2">
         Didn't get it?{' '}
-        <button
-          type="button"
-          className="link"
-          onClick={() => {
-            setTimeLeft(TTL);
-            setCode('');
-          }}
-        >
+        <button type="button" className="link" onClick={resend}>
           Send a new code
         </button>
       </p>

@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Bell, MessageSquare, User, ShieldCheck, LogOut, Monitor, Sun, Moon } from 'lucide-react';
 import { Dropdown } from '../ui';
-import { alerts } from '../../data/mock';
+import { api } from '../../lib/api';
+import { ROLE_LABEL, useAuth } from '../../lib/auth';
+import { useApi } from '../../lib/useApi';
 import { formatDateTime } from '../../data/format';
 import { useTheme } from '../../lib/theme';
 import type { ThemeChoice } from '../../lib/theme';
@@ -52,7 +54,10 @@ export const Header: React.FC = () => {
   const [menu, setMenu] = useState<Menu>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const open = alerts.filter((a) => !a.acknowledged);
+  const { user, signOut } = useAuth();
+  const { data: alertData } = useApi(() => api.alerts('open'), [], { pollMs: 30_000 });
+  const open = alertData?.items ?? [];
+  const initials = (user?.name ?? '').split(/[\s.]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
   // "/" focuses search; Esc or outside click closes menus.
   useEffect(() => {
@@ -124,7 +129,7 @@ export const Header: React.FC = () => {
           </button>
           <Dropdown
             isOpen={menu === 'alerts'}
-            title={`${open.length} open alerts`}
+            title={open.length ? `${open.length} open alerts` : 'No open alerts'}
             className="w-80"
             items={open.slice(0, 3).map((a) => ({ label: a.title, hint: `${a.source} · ${formatDateTime(a.at)}`, onClick: () => navigate('/alerts') }))}
             footer={
@@ -144,21 +149,28 @@ export const Header: React.FC = () => {
             onClick={() => toggle('profile')}
             className={`flex items-center gap-s2 h-10 pl-s1 pr-s3 transition-colors duration-150 ${menu === 'profile' ? 'bg-raised' : 'hover:bg-raised'}`}
           >
-            <span className="w-8 h-8 bg-ink text-on-ink inline-flex items-center justify-center text-xs font-bold">AN</span>
+            <span className="w-8 h-8 bg-ink text-on-ink inline-flex items-center justify-center text-xs font-bold">{initials}</span>
             <span className="text-left leading-tight">
-              <span className="block text-sm font-semibold text-ink">A. Ngwenya</span>
-              <span className="block text-xs text-ink-3">Exam registrar</span>
+              <span className="block text-sm font-semibold text-ink">{user?.name}</span>
+              <span className="block text-xs text-ink-3">{user ? ROLE_LABEL[user.role] : ''}</span>
             </span>
           </button>
           <Dropdown
             isOpen={menu === 'profile'}
             className="w-72"
             items={[
-              { label: 'Profile', icon: <User size={14} strokeWidth={1.5} /> },
+              { label: user?.email ?? 'Profile', hint: user ? ROLE_LABEL[user.role] : undefined, icon: <User size={14} strokeWidth={1.5} /> },
               { label: 'Security settings', hint: 'OTP, sessions, devices', icon: <ShieldCheck size={14} strokeWidth={1.5} /> },
             ]}
             footer={
-              <button type="button" onClick={() => navigate('/login')} className="w-full h-10 px-s3 flex items-center gap-s2 text-left text-sm text-negative hover:bg-raised transition-colors">
+              <button
+                type="button"
+                onClick={async () => {
+                  await signOut();
+                  navigate('/login', { replace: true });
+                }}
+                className="w-full h-10 px-s3 flex items-center gap-s2 text-left text-sm text-negative hover:bg-raised transition-colors"
+              >
                 <LogOut size={14} strokeWidth={1.5} /> Sign out
               </button>
             }

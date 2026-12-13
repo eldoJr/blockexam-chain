@@ -1,0 +1,40 @@
+{
+  "name": "blockexam-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BlockExam API: AI question generation, AES-256-GCM sealing, Shamir key custody, on-chain time-locks and a hash-chained audit log",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "seed": "node --env-file-if-exists=.env src/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-reporter=spec --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "ethers": "^6.17.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "pino": "^10.4.0",
+    "shamir-secret-sharing": "^0.0.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "pino-pretty": "^13.2.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "ws": "^8.23.2"
+  }
+}

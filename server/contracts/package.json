@@ -1,0 +1,20 @@
+{
+  "name": "blockexam-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "deploy": "node --env-file-if-exists=.env scripts/deploy.js",
+    "node": "hardhat node",
+    "test": "npm run compile && echo Start \"npm run node\" then run backend tests with EVM_TEST_RPC=http://127.0.0.1:8545"
+  },
+  "devDependencies": {
+    "ethers": "^6.17.0",
+    "hardhat": "^3.25.0",
+    "solc": "^0.8.39"
+  },
+  "overrides": {
+    "ws": "^8.23.2",
+    "tmp": "^0.2.7"
+  }
+}
