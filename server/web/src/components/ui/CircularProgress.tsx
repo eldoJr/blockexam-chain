@@ -3,59 +3,39 @@ import React from 'react';
 interface CircularProgressProps {
   value: number;
   size?: number;
-  color?: 'primary' | 'success' | 'warning' | 'error' | 'info';
-  showValue?: boolean;
+  label?: string;
+  /** Ring turns caution / negative above these thresholds. */
+  warnAt?: number;
+  dangerAt?: number;
 }
 
-export const CircularProgress: React.FC<CircularProgressProps> = ({
-  value,
-  size = 60,
-  color = 'primary',
-  showValue = true
-}) => {
-  const colorClasses = {
-    primary: 'text-text-accent',
-    success: 'text-text-success',
-    warning: 'text-text-warning',
-    error: 'text-text-error',
-    info: 'text-text-info'
-  };
-
-  const strokeWidth = 4;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = radius * 2 * Math.PI;
-  const offset = circumference - (value / 100) * circumference;
-
+/** Thin neutral ring meter. Only the filled arc carries color, and only when it matters. */
+export const CircularProgress: React.FC<CircularProgressProps> = ({ value, size = 64, label, warnAt = 75, dangerAt = 90 }) => {
+  const stroke = 4;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const v = Math.min(100, Math.max(0, value));
+  const color = v >= dangerAt ? '#c4302b' : v >= warnAt ? '#a15c07' : '#18181b';
   return (
-    <div className="relative inline-flex items-center justify-center">
-      <svg width={size} height={size} className="transform -rotate-90">
+    <div className="relative inline-flex items-center justify-center" role="meter" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ececef" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
-          r={radius}
-          stroke="currentColor"
-          strokeWidth={strokeWidth}
-          fill="transparent"
-          className="text-bg-primary-dark"
-        />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke="currentColor"
-          strokeWidth={strokeWidth}
-          fill="transparent"
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          className={`${colorClasses[color]} transition-all duration-300`}
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth={stroke}
           strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c - (v / 100) * c}
+          className="transition-[stroke-dashoffset] duration-500 ease-out"
         />
       </svg>
-      {showValue && (
-        <div className={`absolute inset-0 flex items-center justify-center ${colorClasses[color]} text-sm font-medium`}>
-          {value}
-        </div>
-      )}
+      <span className="absolute text-sm font-medium tabular-nums text-ink">{Math.round(v)}%</span>
     </div>
   );
 };
+
+export default CircularProgress;

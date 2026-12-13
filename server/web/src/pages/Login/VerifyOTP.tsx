@@ -1,163 +1,104 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { HiClock } from 'react-icons/hi';
-import logo from '../../assets/logo.svg';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { Button } from '../../components/ui';
+import { AuthLayout } from './AuthLayout';
 
 interface VerifyOTPProps {
+  email: string;
   onVerified: () => void;
+  onBack: () => void;
 }
 
-export const VerifyOTP: React.FC<VerifyOTPProps> = ({ onVerified }) => {
-  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+const TTL = 300;
+
+const mask = (email: string) => {
+  const [user, domain] = email.split('@');
+  if (!domain) return email;
+  return `${user.slice(0, 2)}${'•'.repeat(Math.max(1, user.length - 2))}@${domain}`;
+};
+
+export const VerifyOTP: React.FC<VerifyOTPProps> = ({ email, onVerified, onBack }) => {
+  const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(300);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const [timeLeft, setTimeLeft] = useState(TTL);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
+    const t = setInterval(() => setTimeLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
+    return () => clearInterval(t);
   }, []);
 
-  const handleChange = (index: number, value: string) => {
-    if (value.length > 1) return;
-    
-    const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
-
-    if (value && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleKeyDown = (index: number, e: React.KeyboardEvent) => {
-    if (e.key === 'Backspace' && !otp[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (otp.some(digit => !digit)) return;
-    
+    if (!/^\d{6}$/.test(code) || timeLeft === 0) return;
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
       onVerified();
-    }, 1500);
+    }, 1000);
   };
 
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
+  const mm = Math.floor(timeLeft / 60);
+  const ss = String(timeLeft % 60).padStart(2, '0');
 
   return (
-    <div className="min-h-screen bg-bg-primary-dark relative overflow-hidden flex items-center justify-center">
-      {/* Blockchain Background Animation */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="blockchain-nodes">
-          {Array.from({ length: 20 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-text-accent animate-pulse"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${2 + Math.random() * 2}s`
-              }}
-            />
-          ))}
-        </div>
-        <svg className="absolute inset-0 w-full h-full">
-          {Array.from({ length: 15 }).map((_, i) => (
-            <line
-              key={i}
-              x1={`${Math.random() * 100}%`}
-              y1={`${Math.random() * 100}%`}
-              x2={`${Math.random() * 100}%`}
-              y2={`${Math.random() * 100}%`}
-              stroke="currentColor"
-              strokeWidth="1"
-              className="text-text-accent opacity-20 animate-pulse"
-              style={{ animationDelay: `${Math.random() * 2}s` }}
-            />
-          ))}
-        </svg>
+    <AuthLayout>
+      <div data-reveal>
+        <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink transition-colors">
+          <ArrowLeft size={14} strokeWidth={1.75} /> Back
+        </button>
+        <h1 className="text-3xl font-medium text-ink">Check your email</h1>
+        <p className="mt-2 text-sm text-ink-2">
+          We sent a 6-digit code to <span className="text-ink">{mask(email)}</span>
+        </p>
       </div>
 
-      <div className="relative z-10 w-full max-w-md mx-4">
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <img src={logo} alt="BlockExam Chain" className="h-16 w-auto" />
-          </div>
-          <h1 className="font-display text-2xl font-bold text-text-primary mb-2">
-            Verify Access Code
-          </h1>
-          <p className="text-text-secondary text-sm">
-            Enter the 6-digit code sent to your registered email
-          </p>
-        </div>
+      <form data-reveal onSubmit={handleSubmit} method="post" className="mt-8">
+        <label htmlFor="otp" className="label">Verification code</label>
+        <p id="otp-hint" className="text-xs text-ink-3 mb-2">
+          {timeLeft > 0 ? (
+            <>
+              Expires in <span className="font-mono tabular-nums text-ink-2">{mm}:{ss}</span>
+            </>
+          ) : (
+            <span className="text-negative">Code expired. Request a new one</span>
+          )}
+        </p>
+        <input
+          id="otp"
+          name="otp"
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern="\d{6}"
+          maxLength={6}
+          required
+          aria-describedby="otp-hint"
+          value={code}
+          onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+          placeholder="000000"
+          className="field h-12 px-4 font-mono text-[20px] tracking-[0.5em] placeholder:text-ink/20"
+        />
 
-        <div className="bg-bg-secondary border border-gray-700 p-6 shadow-xl">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="flex justify-center space-x-3">
-              {otp.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={(el) => { inputRefs.current[index] = el; }}
-                  type="text"
-                  maxLength={1}
-                  value={digit}
-                  onChange={(e) => handleChange(index, e.target.value)}
-                  onKeyDown={(e) => handleKeyDown(index, e)}
-                  className="w-12 h-12 text-center text-xl font-mono bg-bg-secondary-dark border border-gray-600 text-text-primary focus:outline-none focus:border-text-accent focus:ring-1 focus:ring-text-accent transition-all duration-200"
-                />
-              ))}
-            </div>
+        <Button type="submit" variant="primary" size="lg" className="w-full mt-6" loading={isLoading} disabled={code.length !== 6 || timeLeft === 0}>
+          Verify and continue
+        </Button>
+      </form>
 
-            <div className="text-center space-y-3">
-              <div className="flex items-center justify-center space-x-2 text-text-muted text-sm">
-                <HiClock className="w-4 h-4" />
-                <span>Code expires in:</span>
-                <span className="text-text-warning font-mono font-medium">{formatTime(timeLeft)}</span>
-              </div>
-              <button
-                type="button"
-                className="text-text-accent hover:text-purple-400 text-sm transition-colors transform hover:scale-105 active:scale-95"
-              >
-                Resend code
-              </button>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isLoading || otp.some(digit => !digit)}
-              className="w-full py-3 bg-bg-primary hover:bg-bg-primary-dark text-text-primary font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              {isLoading ? (
-                <div className="w-5 h-5 border-2 border-text-primary border-t-transparent animate-spin" />
-              ) : (
-                'Verify & Continue'
-              )}
-            </button>
-          </form>
-
-          <div className="mt-6 pt-6 border-t border-gray-700 text-center">
-            <p className="text-text-muted text-xs">
-              Multi-factor authentication ensures maximum security
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-6 text-center text-xs text-text-muted">
-          <p>© {new Date().getFullYear()} TechMoz. All rights reserved.</p>
-          <p className="mt-1">Secured by blockchain technology</p>
-        </div>
-      </div>
-    </div>
+      <p data-reveal className="mt-6 text-sm text-ink-2">
+        Didn't get it?{' '}
+        <button
+          type="button"
+          className="link"
+          onClick={() => {
+            setTimeLeft(TTL);
+            setCode('');
+          }}
+        >
+          Send a new code
+        </button>
+      </p>
+    </AuthLayout>
   );
 };
+
+export default VerifyOTP;

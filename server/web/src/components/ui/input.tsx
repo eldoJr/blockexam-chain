@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -6,34 +6,34 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   icon?: React.ReactNode;
 }
 
-export const Input: React.FC<InputProps> = ({
-  label,
-  error,
-  icon,
-  className = '',
-  ...props
-}) => {
+export const Input: React.FC<InputProps> = ({ label, error, icon, className = '', id, ...props }) => {
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  const errorId = `${inputId}-error`;
   return (
     <div className="w-full">
       {label && (
-        <label className="block text-sm font-medium text-text-secondary mb-1">
+        <label htmlFor={inputId} className="label">
           {label}
         </label>
       )}
       <div className="relative">
-        {icon && (
-          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-muted">
-            {icon}
-          </div>
-        )}
+        {icon && <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none">{icon}</span>}
         <input
-          className={`w-full ${icon ? 'pl-10' : 'pl-3'} pr-3 py-2 bg-bg-secondary-dark border border-gray-600 text-text-primary placeholder-text-muted focus:outline-none focus:border-text-accent focus:ring-1 focus:ring-text-accent transition-all duration-200 ${className}`}
+          id={inputId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className={`field ${icon ? 'pl-9' : ''} ${error ? 'border-negative' : ''} ${className}`}
           {...props}
         />
       </div>
       {error && (
-        <p className="mt-1 text-sm text-text-error">{error}</p>
+        <p id={errorId} className="mt-1.5 text-xs text-negative">
+          {error}
+        </p>
       )}
     </div>
   );
 };
+
+export default Input;

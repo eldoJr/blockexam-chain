@@ -2,35 +2,27 @@ import React from 'react';
 
 interface ProgressBarProps {
   value: number;
-  color?: 'primary' | 'success' | 'warning' | 'error' | 'info';
-  size?: 'sm' | 'md' | 'lg';
+  tone?: 'accent' | 'ink' | 'positive' | 'caution' | 'negative';
+  label?: string;
+  className?: string;
 }
 
-export const ProgressBar: React.FC<ProgressBarProps> = ({
-  value,
-  color = 'primary',
-  size = 'md'
-}) => {
-  const colorClasses = {
-    primary: 'bg-text-accent',
-    success: 'bg-text-success',
-    warning: 'bg-text-warning',
-    error: 'bg-text-error',
-    info: 'bg-text-info'
-  };
+const tones = { accent: 'bg-accent', ink: 'bg-ink', positive: 'bg-positive', caution: 'bg-caution', negative: 'bg-negative' };
 
-  const sizeClasses = {
-    sm: 'h-1',
-    md: 'h-2',
-    lg: 'h-3'
-  };
-
+export const ProgressBar: React.FC<ProgressBarProps> = ({ value, tone = 'accent', label, className = '' }) => {
+  const v = Math.min(100, Math.max(0, value));
   return (
-    <div className={`w-full bg-bg-primary-dark ${sizeClasses[size]}`}>
-      <div 
-        className={`${colorClasses[color]} ${sizeClasses[size]} transition-all duration-300`}
-        style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
-      />
+    <div
+      role="progressbar"
+      aria-valuenow={Math.round(v)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label}
+      className={`h-1.5 w-full rounded-full bg-raised overflow-hidden ${className}`}
+    >
+      <div className={`h-full rounded-full origin-left ${tones[tone]} transition-transform duration-500 ease-out`} style={{ transform: `scaleX(${v / 100})` }} />
     </div>
   );
 };
+
+export default ProgressBar;

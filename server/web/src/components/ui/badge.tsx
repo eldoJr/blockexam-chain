@@ -1,35 +1,28 @@
 import React from 'react';
 
+export type Tone = 'neutral' | 'accent' | 'positive' | 'caution' | 'negative';
+
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
-  size?: 'sm' | 'md';
+  tone?: Tone;
+  dot?: boolean;
   className?: string;
 }
 
-export const Badge: React.FC<BadgeProps> = ({
-  children,
-  variant = 'primary',
-  size = 'md',
-  className = ''
-}) => {
-  const variantClasses = {
-    primary: 'bg-bg-primary text-text-primary',
-    secondary: 'bg-bg-secondary text-text-secondary',
-    success: 'bg-green-600 text-white',
-    warning: 'bg-yellow-600 text-white',
-    error: 'bg-red-600 text-white',
-    info: 'bg-blue-600 text-white'
-  };
-
-  const sizeClasses = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-3 py-1 text-sm'
-  };
-
-  return (
-    <span className={`inline-block font-medium ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}>
-      {children}
-    </span>
-  );
+const tones: Record<Tone, { box: string; dot: string }> = {
+  neutral: { box: 'bg-raised text-ink-2', dot: 'bg-ink-3' },
+  accent: { box: 'bg-accent-soft text-accent', dot: 'bg-accent' },
+  positive: { box: 'bg-positive-soft text-positive', dot: 'bg-positive' },
+  caution: { box: 'bg-caution-soft text-caution', dot: 'bg-caution' },
+  negative: { box: 'bg-negative-soft text-negative', dot: 'bg-negative' },
 };
+
+/** Quiet status label: soft fill, toned text, optional dot. */
+export const Badge: React.FC<BadgeProps> = ({ children, tone = 'neutral', dot = false, className = '' }) => (
+  <span className={`inline-flex items-center gap-1.5 h-5 px-1.5 rounded-md text-xs font-medium whitespace-nowrap ${tones[tone].box} ${className}`}>
+    {dot && <span aria-hidden className={`w-1.5 h-1.5 rounded-full ${tones[tone].dot}`} />}
+    {children}
+  </span>
+);
+
+export default Badge;

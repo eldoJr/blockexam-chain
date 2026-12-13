@@ -3,23 +3,57 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  body {
-    font-family: Inter, system-ui, sans-serif;
-    background-color: theme('colors.bg-primary-dark');
-    color: theme('colors.text-primary');
-  }
-
   html {
     height: 100%;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
   }
-
+  body {
+    @apply bg-canvas text-ink font-sans text-sm;
+    font-feature-settings: 'tnum' 0;
+  }
   #root {
     min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: theme('colors.accent.soft');
+  }
+  input[type='checkbox'] {
+    accent-color: theme('colors.accent.DEFAULT');
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full h-9 px-3 rounded-lg bg-surface border border-line-strong text-sm text-ink placeholder:text-ink-3
+      transition-colors duration-150 ease-out hover:border-ink/25 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15
+      disabled:bg-raised disabled:text-ink-3;
+  }
+  .label {
+    @apply block text-xs font-medium text-ink-2 mb-1.5;
+  }
+  .link {
+    @apply text-accent hover:text-accent-hover transition-colors duration-150;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Native dialog: fade + rise on open, only when motion is allowed. */
+dialog.modal {
+  margin: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal[open] {
+    animation: menu-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

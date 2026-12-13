@@ -1,50 +1,46 @@
 import React from 'react';
 
-interface DropdownItem {
+export interface DropdownItem {
   label: string;
+  hint?: string;
   icon?: React.ReactNode;
   onClick?: () => void;
+  danger?: boolean;
 }
 
 interface DropdownProps {
   isOpen: boolean;
-  title: string;
-  titleIcon?: React.ReactNode;
+  title?: string;
   items: DropdownItem[];
+  footer?: React.ReactNode;
   className?: string;
 }
 
-export const Dropdown: React.FC<DropdownProps> = ({
-  isOpen,
-  title,
-  titleIcon,
-  items,
-  className = ''
-}) => {
+/** Menu panel anchored under its trigger. Fades and rises 4px on open. */
+export const Dropdown: React.FC<DropdownProps> = ({ isOpen, title, items, footer, className = '' }) => {
   if (!isOpen) return null;
-
   return (
-    <div className={`absolute top-full right-0 mt-2 bg-bg-secondary border border-bg-light/20 shadow-lg min-w-48 z-50 transform transition-all duration-200 ease-out ${
-      isOpen ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
-    } ${className}`}>
-      <div className="p-3">
-        <div className="flex items-center space-x-2 text-text-primary text-sm font-medium mb-3 pb-2 border-b border-bg-light/10">
-          {titleIcon}
-          <span>{title}</span>
-        </div>
-        <div className="space-y-1">
-          {items.map((item, index) => (
-            <div
-              key={index}
-              onClick={item.onClick}
-              className="flex items-center space-x-2 text-text-secondary text-xs hover:text-text-primary cursor-pointer p-2 hover:bg-bg-primary/20 transition-colors"
-            >
-              {item.icon && <span className="w-4 h-4 flex items-center justify-center">{item.icon}</span>}
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div
+      role="menu"
+      className={`absolute top-full right-0 mt-2 w-64 rounded-xl border border-line bg-surface shadow-float z-50 p-1 origin-top-right motion-safe:animate-[menu-in_180ms_cubic-bezier(0.22,1,0.36,1)] ${className}`}
+    >
+      {title && <div className="px-2.5 pt-2 pb-1.5 text-xs font-medium text-ink-3">{title}</div>}
+      {items.map((item) => (
+        <button
+          key={item.label}
+          type="button"
+          role="menuitem"
+          onClick={item.onClick}
+          className={`w-full flex items-start gap-2.5 px-2.5 py-2 rounded-lg text-left text-sm transition-colors hover:bg-raised ${item.danger ? 'text-negative' : 'text-ink'}`}
+        >
+          {item.icon && <span className="mt-0.5 text-ink-3 shrink-0">{item.icon}</span>}
+          <span className="min-w-0">
+            <span className="block">{item.label}</span>
+            {item.hint && <span className="block text-xs text-ink-3 mt-0.5">{item.hint}</span>}
+          </span>
+        </button>
+      ))}
+      {footer && <div className="border-t border-line mt-1 pt-1">{footer}</div>}
     </div>
   );
 };

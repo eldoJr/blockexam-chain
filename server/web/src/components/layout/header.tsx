@@ -1,123 +1,125 @@
-import React, { useState } from 'react';
-import { Input, Dropdown } from '../ui';
-import { User, MessageSquare, Bell, Settings, UserCircle, Mail, Inbox, AlertTriangle, Shield, Cog, LogOut } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Search, Bell, MessageSquare, User, ShieldCheck, SlidersHorizontal, LogOut } from 'lucide-react';
+import { Dropdown } from '../ui';
+import { alerts } from '../../data/mock';
+import { formatDateTime } from '../../data/format';
+
+type Menu = 'messages' | 'alerts' | 'profile' | null;
+const ICON = { size: 16, strokeWidth: 1.5 };
+
+const iconButton = (active: boolean) =>
+  `relative w-8 h-8 inline-flex items-center justify-center rounded-lg transition-colors duration-150 ${
+    active ? 'bg-raised text-ink' : 'text-ink-2 hover:text-ink hover:bg-raised'
+  }`;
 
 export const Header: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [menu, setMenu] = useState<Menu>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const open = alerts.filter((a) => !a.acknowledged);
 
-  const handleSearch = (e: React.FormEvent) => {
+  // "/" focuses search; Esc or outside click closes menus.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+      if (e.key === '/' && !typing) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+      if (e.key === 'Escape') setMenu(null);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (barRef.current && !barRef.current.contains(e.target as Node)) setMenu(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, []);
+
+  const toggle = (m: Exclude<Menu, null>) => setMenu((cur) => (cur === m ? null : m));
+
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Searching for:', searchQuery);
-  };
-
-  const toggleDropdown = (dropdown: string) => {
-    setActiveDropdown(activeDropdown === dropdown ? null : dropdown);
+    const q = query.trim();
+    navigate(q ? `/audit?q=${encodeURIComponent(q)}` : '/audit');
   };
 
   return (
-    <header className="bg-bg-secondary border-b border-bg-light/10 px-6 flex items-center justify-between h-[40px]">
-      {/* Global Search */}
-      <div className="flex-1 flex justify-center">
-        <form onSubmit={handleSearch} className="relative max-w-2xl w-full">
-          <Input
-            type="text"
-            placeholder="Search exams, custody logs, hashes…"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-[40px] bg-bg-primary border-0 text-text-primary placeholder-text-muted focus:border-text-accent rounded-none text-sm placeholder:text-xs"
-          />
-          <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
-            <svg className="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-        </form>
-      </div>
+    <header className="h-14 px-8 flex items-center justify-between gap-6 bg-canvas/95 border-b border-line">
+      <form role="search" onSubmit={submit} className="relative w-full max-w-sm">
+        <label htmlFor="global-search" className="sr-only">
+          Search the audit log
+        </label>
+        <Search size={14} strokeWidth={1.75} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" />
+        <input
+          ref={searchRef}
+          id="global-search"
+          type="search"
+          enterKeyHint="search"
+          placeholder="Search papers, hashes, actors"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="field h-8 pl-8 pr-9 bg-surface"
+        />
+        <kbd className="absolute right-2 top-1/2 -translate-y-1/2 h-5 min-w-5 px-1 inline-flex items-center justify-center rounded border border-line-strong bg-canvas font-mono text-2xs text-ink-3">
+          /
+        </kbd>
+      </form>
 
-      {/* Icons Section */}
-      <div className="flex items-center space-x-3">
-        {/* Secure Messages */}
+      <div ref={barRef} className="flex items-center gap-1">
         <div className="relative">
-          <button
-            className={`p-2 text-text-secondary hover:text-text-primary transition-colors ${
-              activeDropdown === 'messages' ? 'bg-bg-primary text-text-primary' : 'hover:bg-bg-primary/30'
-            }`}
-            onClick={() => toggleDropdown('messages')}
-          >
-            <MessageSquare size={16} strokeWidth={1.5} />
+          <button type="button" aria-label="Messages" aria-expanded={menu === 'messages'} className={iconButton(menu === 'messages')} onClick={() => toggle('messages')}>
+            <MessageSquare {...ICON} />
+          </button>
+          <Dropdown isOpen={menu === 'messages'} title="Messages" items={[{ label: 'No new messages', hint: 'Secure messages from exam boards appear here' }]} />
+        </div>
+
+        <div className="relative">
+          <button type="button" aria-label={`Alerts, ${open.length} open`} aria-expanded={menu === 'alerts'} className={iconButton(menu === 'alerts')} onClick={() => toggle('alerts')}>
+            <Bell {...ICON} />
+            {open.length > 0 && <span aria-hidden className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-negative ring-2 ring-canvas" />}
           </button>
           <Dropdown
-            isOpen={activeDropdown === 'messages'}
-            title="Messages"
-            titleIcon={<Mail size={14} />}
-            items={[
-              { label: 'No new messages' },
-              { label: 'View all messages' }
-            ]}
+            isOpen={menu === 'alerts'}
+            title={`${open.length} open alerts`}
+            className="w-80"
+            items={open.slice(0, 3).map((a) => ({ label: a.title, hint: `${a.source} · ${formatDateTime(a.at)}`, onClick: () => navigate('/alerts') }))}
+            footer={
+              <button type="button" onClick={() => navigate('/alerts')} className="w-full h-8 px-2.5 rounded-lg text-left text-sm text-accent hover:bg-raised transition-colors">
+                View all alerts
+              </button>
+            }
           />
         </div>
 
-        {/* System Alerts */}
+        <span aria-hidden className="w-px h-5 bg-line-strong mx-2" />
+
         <div className="relative">
           <button
-            className={`p-2 text-text-secondary hover:text-text-primary transition-colors ${
-              activeDropdown === 'alerts' ? 'bg-bg-primary text-text-primary' : 'hover:bg-bg-primary/30'
-            }`}
-            onClick={() => toggleDropdown('alerts')}
+            type="button"
+            aria-expanded={menu === 'profile'}
+            onClick={() => toggle('profile')}
+            className={`flex items-center gap-2.5 h-9 pl-1 pr-2.5 rounded-lg transition-colors duration-150 ${menu === 'profile' ? 'bg-raised' : 'hover:bg-raised'}`}
           >
-            <Bell size={16} strokeWidth={1.5} />
+            <span className="w-7 h-7 rounded-full bg-ink text-white inline-flex items-center justify-center text-xs font-medium">AN</span>
+            <span className="text-left leading-tight">
+              <span className="block text-sm text-ink">A. Ngwenya</span>
+              <span className="block text-2xs text-ink-3">Exam registrar</span>
+            </span>
           </button>
           <Dropdown
-            isOpen={activeDropdown === 'alerts'}
-            title="Notifications"
-            titleIcon={<Bell size={14} />}
+            isOpen={menu === 'profile'}
             items={[
-              { label: 'System operational' },
-              { label: 'View all alerts' }
-            ]}
-          />
-        </div>
-
-        {/* Security Settings */}
-        <div className="relative">
-          <button
-            className={`p-2 text-text-secondary hover:text-text-primary transition-colors ${
-              activeDropdown === 'settings' ? 'bg-bg-primary text-text-primary' : 'hover:bg-bg-primary/30'
-            }`}
-            onClick={() => toggleDropdown('settings')}
-          >
-            <Settings size={16} strokeWidth={1.5} />
-          </button>
-          <Dropdown
-            isOpen={activeDropdown === 'settings'}
-            title="Settings"
-            titleIcon={<Cog size={14} />}
-            items={[
-              { label: 'Security Settings' },
-              { label: 'Preferences' }
-            ]}
-          />
-        </div>
-
-        {/* User Profile - Right Corner */}
-        <div className="relative ml-4">
-          <button
-            className={`p-2 text-text-secondary hover:text-text-primary transition-colors border rounded-full ${
-              activeDropdown === 'profile' ? 'border-text-accent bg-bg-primary text-text-primary' : 'border-bg-light/20 hover:border-text-accent/50'
-            }`}
-            onClick={() => toggleDropdown('profile')}
-          >
-            <User size={16} strokeWidth={1.5} />
-          </button>
-          <Dropdown
-            isOpen={activeDropdown === 'profile'}
-            title="Account"
-            titleIcon={<UserCircle size={14} />}
-            items={[
-              { label: 'Profile Settings' },
-              { label: 'Account' },
-              { label: 'Logout' }
+              { label: 'Profile', icon: <User size={14} strokeWidth={1.5} /> },
+              { label: 'Security settings', hint: 'OTP, sessions, devices', icon: <ShieldCheck size={14} strokeWidth={1.5} /> },
+              { label: 'Preferences', icon: <SlidersHorizontal size={14} strokeWidth={1.5} /> },
+              { label: 'Sign out', icon: <LogOut size={14} strokeWidth={1.5} />, danger: true, onClick: () => navigate('/login') },
             ]}
           />
         </div>

@@ -1,78 +1,95 @@
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import logo from '../../assets/logo.svg';
+import { NavLink } from 'react-router-dom';
+import { LayoutGrid, FileText, FileCode2, Route, ScrollText, ShieldAlert, Activity, BookOpen, LifeBuoy } from 'lucide-react';
+import logo from '../../assets/images/logo.png';
+import { alerts } from '../../data/mock';
 
-export const Sidebar: React.FC = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+interface NavItem {
+  label: string;
+  path: string;
+  icon: React.ReactNode;
+  count?: number;
+}
 
-  const mainSections = [
-    { name: 'Dashboard', icon: '', path: '/dashboard' },
-    { name: 'AI Generator', icon: '', path: '/ai-generator' },
-    { name: 'Smart Contracts', icon: '', path: '/contracts' },
-    { name: 'Custody Tracking', icon: '', path: '/custody' },
-    { name: 'Audit Panel', icon: '', path: '/audit' },
-    { name: 'Security Alerts', icon: '', path: '/alerts' },
-    { name: 'System Health', icon: '', path: '/health' }
-  ];
+const ICON = { size: 16, strokeWidth: 1.5 };
+const openAlerts = alerts.filter((a) => !a.acknowledged).length;
 
-  const isActive = (path: string) => location.pathname === path;
+const groups: { label?: string; items: NavItem[] }[] = [
+  { items: [{ label: 'Overview', path: '/dashboard', icon: <LayoutGrid {...ICON} /> }] },
+  {
+    label: 'Exam papers',
+    items: [
+      { label: 'Paper generation', path: '/ai-generator', icon: <FileText {...ICON} /> },
+      { label: 'Smart contracts', path: '/contracts', icon: <FileCode2 {...ICON} /> },
+      { label: 'Custody', path: '/custody', icon: <Route {...ICON} /> },
+    ],
+  },
+  {
+    label: 'Oversight',
+    items: [
+      { label: 'Audit log', path: '/audit', icon: <ScrollText {...ICON} /> },
+      { label: 'Security alerts', path: '/alerts', icon: <ShieldAlert {...ICON} />, count: openAlerts },
+      { label: 'System health', path: '/health', icon: <Activity {...ICON} /> },
+    ],
+  },
+];
 
-  return (
-    <aside className="w-56 bg-bg-secondary flex flex-col min-h-screen">
-      {/* Logo Header */}
-      <div className="px-4 py-2 border-b border-bg-light/10 h-[40px] flex items-center">
-        <div className="flex items-center space-x-3">
-          <img src={logo} alt="Logo" className="w-5 h-5" />
-          <h1 className="text-text-primary font-display text-base">
-            <span className="font-black">TECH</span>
-            <span className="font-normal">MOZ</span>
-          </h1>
+const rowClass = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center gap-2.5 h-8 px-2.5 rounded-lg text-sm transition-colors duration-150 ${
+    isActive ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_rgb(23_23_23/0.06)]' : 'text-ink-2 hover:text-ink hover:bg-raised'
+  }`;
+
+export const Sidebar: React.FC = () => (
+  <aside className="w-60 h-screen flex flex-col bg-sidebar border-r border-line">
+    <div className="h-14 px-5 flex items-center gap-2.5 shrink-0">
+      <img src={logo} alt="" className="w-5 h-5" />
+      <span className="text-[15px] font-semibold text-ink">TechMoz</span>
+      <span className="text-[15px] text-ink-3">BlockExam</span>
+    </div>
+
+    <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 pt-2">
+      {groups.map((g, gi) => (
+        <div key={gi} className={gi > 0 ? 'mt-6' : ''}>
+          {g.label && <div className="px-2.5 mb-1 text-xs text-ink-3">{g.label}</div>}
+          <ul className="space-y-0.5">
+            {g.items.map((item) => (
+              <li key={item.path}>
+                <NavLink to={item.path} className={rowClass}>
+                  <span className="w-4 flex justify-center text-ink-3">{item.icon}</span>
+                  <span className="flex-1">{item.label}</span>
+                  {item.count ? <span className="font-mono text-xs text-ink-3 tabular-nums">{item.count}</span> : null}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-      {/* Main Navigation */}
-      <nav className="flex-1 px-4 py-6 -mr-4">
-        <div className="space-y-2">
-          {mainSections.map((section) => (
-            <button
-              key={section.name}
-              onClick={() => navigate(section.path)}
-              className={`w-full flex items-center space-x-3 px-4 py-2 text-left transition-colors relative ${
-                isActive(section.path)
-                  ? 'bg-bg-primary-dark text-text-primary border-r border-r-bg-primary-dark'
-                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-primary-dark/50 hover:border-r hover:border-r-bg-primary-dark'
-              }`}
-            >
-              {/* Active indicator - cyan bar */}
-              {isActive(section.path) && (
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-cyan-400 rounded-r"></div>
-              )}
-              <span className="text-sm">{section.icon}</span>
-              <span className="font-medium text-xs">{section.name}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
+      ))}
+    </nav>
 
-      {/* Bottom Help Section */}
-      <div className="px-4 py-6">
-        <div className="space-y-2">
-          <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
+    <div className="px-3 pb-4 shrink-0">
+      <ul className="space-y-0.5 mb-3">
+        <li>
+          <a href="#guides" className="flex items-center gap-2.5 h-8 px-2.5 rounded-lg text-sm text-ink-2 hover:text-ink hover:bg-raised transition-colors">
+            <span className="w-4 flex justify-center text-ink-3"><BookOpen {...ICON} /></span>
             Guides
-          </button>
-          <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
-            Team
-          </button>
-          <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
+          </a>
+        </li>
+        <li>
+          <a href="#support" className="flex items-center gap-2.5 h-8 px-2.5 rounded-lg text-sm text-ink-2 hover:text-ink hover:bg-raised transition-colors">
+            <span className="w-4 flex justify-center text-ink-3"><LifeBuoy {...ICON} /></span>
             Support
-          </button>
-          <button className="w-full text-left text-cyan-400 text-xs hover:text-cyan-300 transition-colors">
-            FAQ
-          </button>
+          </a>
+        </li>
+      </ul>
+      <div className="mx-1 px-3 py-2.5 rounded-lg border border-line bg-surface">
+        <div className="flex items-center gap-2 text-xs text-ink">
+          <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-positive" />
+          Polygon network
         </div>
+        <div className="mt-0.5 pl-3.5 font-mono text-2xs text-ink-3">4 of 5 validators in sync</div>
       </div>
-    </aside>
-  );
-};
+    </div>
+  </aside>
+);
 
 export default Sidebar;
